@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לומדה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f0e6; --surface:#fffdf8; --ink:#1d1a16; --muted:#6d655a; --line:#ddd3c1;
+  --accent:#9a3b2e;
+  --accent-ink:color-mix(in oklab,var(--accent) 88%,black);
+  --accent-soft:color-mix(in oklab,var(--accent) 11%,var(--bg));
+  --good:#2f7d4f; --bad:#b3372c;
+  --serif:"Frank Ruhl Libre","David","Times New Roman",serif;
+  --sans:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#141311; --surface:#1d1b18; --ink:#ece6da; --muted:#a29a8c; --line:#35302a;
+  --accent-ink:color-mix(in oklab,var(--accent) 50%,white);
+  --accent-soft:color-mix(in oklab,var(--accent) 22%,var(--bg));
+  --good:#6fc493; --bad:#ef8377;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;letter-spacing:-.01em}
+h2{font-size:1.6rem}
+p{margin:0 0 1em}
+a{color:var(--accent-ink);text-underline-offset:.18em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:4px}
+img{max-width:100%}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px clamp(16px,4vw,48px);background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:900;font-size:1.5rem;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.brand i{font-style:normal;color:var(--accent-ink)}
+.top a.nav,.top button{background:none;border:0;padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.95rem;white-space:nowrap}
+.top a.nav:hover,.top button:hover{color:var(--ink);background:var(--accent-soft)}
+.top a.nav.on{color:var(--ink);font-weight:500}
+.top .dice{border:1px solid var(--line);color:var(--ink)}
+
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 96px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.kicker{font-size:.8rem;letter-spacing:.14em;color:var(--accent-ink);font-weight:500;margin:0 0 .6em}
+.sub{font-family:var(--serif);font-size:1.35rem;color:var(--muted);margin:.4em 0 0}
+.lede{font-size:1.2rem;line-height:1.7;max-width:62ch;margin:1em 0 0}
+.meta{font-size:.9rem;color:var(--muted);margin:.8em 0 0}
+.crumb{display:inline-block;font-size:.95rem;color:var(--muted);text-decoration:none;margin-bottom:22px}
+.crumb:hover{color:var(--ink)}
+.rule{border:0;border-top:1px solid var(--line);margin:48px 0 28px}
+.sechead{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.sechead h2{font-size:1.5rem}
+.sechead span{color:var(--muted);font-size:.9rem}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem;line-height:1.3;transition:transform .12s,border-color .12s}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{border-color:var(--accent);filter:brightness(1.08)}
+.btn.small{padding:6px 14px;font-size:.9rem}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.pill{background:rgba(255,255,255,.25);border-radius:999px;padding:0 9px;font-size:.85rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* pictures */
+.pic{position:relative;overflow:hidden;background:hsl(var(--h,30) 28% 78%);display:grid;place-items:center;border-radius:6px}
+:root[data-theme="dark"] .pic{background:hsl(var(--h,30) 18% 26%)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.pic .init{font-family:var(--serif);font-weight:900;font-size:2.4rem;color:hsl(var(--h,30) 30% 38%);opacity:.75}
+:root[data-theme="dark"] .pic .init{color:hsl(var(--h,30) 25% 68%)}
+
+/* library */
+.mast{border-bottom:3px double var(--line);padding-bottom:28px;margin-bottom:36px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard>a{color:inherit;text-decoration:none;display:flex;flex-direction:column;flex:1}
+.pcard .pic{aspect-ratio:16/10;border-radius:0}
+.pcard .body{padding:18px 20px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pcard h3{font-size:1.5rem}
+.pcard .s{color:var(--muted);font-size:.95rem}
+.pcard .stat{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;font-size:.88rem;color:var(--muted)}
+.ring{--p:0;width:34px;height:34px;border-radius:50%;flex:none;background:conic-gradient(var(--pa,var(--accent)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--surface)}
+.due{margin-inline-start:auto;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:1px 10px;font-weight:500}
+.pcard .del{position:absolute;top:10px;inset-inline-end:10px;border:0;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:.8rem;padding:3px 10px;opacity:0;transition:opacity .15s}
+.pcard:hover .del,.pcard .del:focus-visible,.pcard .del.armed{opacity:1}
+.pcard .del.armed{background:var(--bad)}
+.addp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:240px;border:2px dashed var(--line);border-radius:10px;background:none;color:var(--muted);padding:24px;text-align:center}
+.addp:hover{border-color:var(--accent-ink);color:var(--ink)}
+.addp b{font-family:var(--serif);font-size:1.4rem;color:var(--ink)}
+.addp small{font-size:.85rem}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.tile{display:block;padding:26px 28px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;text-align:start;width:100%}
+.tile:hover{border-color:var(--ink)}
+.tile h3{font-size:1.5rem;margin-bottom:6px}
+.tile p{margin:0;color:var(--muted);font-size:.98rem}
+.tile.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile.dark p{color:color-mix(in oklab,var(--bg) 70%,var(--ink))}
+.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rlist li{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.rlist a{font-family:var(--serif);font-size:1.2rem;font-weight:500;text-decoration:none;color:var(--ink)}
+.rlist a:hover{color:var(--accent-ink)}
+.rlist span{color:var(--muted);font-size:.9rem;flex:1}
+.rlist button{background:none;border:0;color:var(--muted);font-size:.85rem}
+.notice{border:1px solid var(--bad);border-inline-start-width:5px;border-radius:8px;background:var(--surface);padding:14px 18px;margin-bottom:24px;font-size:.95rem;position:relative}
+.notice b{color:var(--bad)}
+.notice ul{margin:6px 0 0;padding-inline-start:20px}
+.notice button{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;color:var(--muted)}
+
+/* pack */
+.phead{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;border-bottom:3px double var(--line);padding-bottom:36px}
+.phead .pic{aspect-ratio:4/3}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:28px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;padding:5px 16px;border-radius:999px;color:var(--muted);font-size:.95rem}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.search{flex:1;min-width:180px;max-width:340px;margin-inline-start:auto;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.tag{border:1px solid var(--line);background:none;border-radius:999px;padding:2px 12px;font-size:.85rem;color:var(--muted)}
+button.tag:hover{border-color:var(--ink);color:var(--ink)}
+.tag.on{background:var(--accent-soft);border-color:var(--accent-ink);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 22px}
+.ecard{color:inherit;text-decoration:none;display:block}
+.ecard .pic{aspect-ratio:4/5;margin-bottom:12px;transition:transform .2s}
+.ecard:hover .pic{transform:scale(1.015)}
+.ecard .n{font-size:.78rem;letter-spacing:.12em;color:var(--accent-ink)}
+.ecard h3{font-size:1.4rem;margin:2px 0 4px}
+.ecard:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.ecard p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:.98rem}
+.tbl th{text-align:start;font-weight:500;color:var(--muted);font-size:.85rem;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+.tbl th button{background:none;border:0;padding:0;color:inherit;font-weight:inherit}
+.tbl th button:hover{color:var(--ink)}
+.tbl td{border-bottom:1px solid var(--line);padding:11px 10px;vertical-align:top}
+.tbl td:first-child a{font-family:var(--serif);font-weight:700;font-size:1.12rem;color:var(--ink);text-decoration:none}
+.tbl td:first-child a:hover{color:var(--accent-ink)}
+.scroll{overflow-x:auto}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.tl li{position:relative;padding:0 22px 26px 0;padding-inline-start:26px;padding-inline-end:0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-7px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent-ink)}
+.tl time{display:block;font-size:.85rem;color:var(--accent-ink);font-weight:500;letter-spacing:.03em}
+.tl h4{font-family:var(--serif);font-size:1.25rem;margin:0;line-height:1.3}
+.tl p{margin:2px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.tl .who{font-size:.88rem}
+.tl .more{font-size:.85rem;margin-inline-start:8px}
+
+/* entity */
+.ehead{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(22px,4vw,56px);align-items:end;border-bottom:3px double var(--line);padding-bottom:36px}
+.ehead .pic{aspect-ratio:4/5}
+.ehead figure{margin:0}
+.ehead figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+.ebody{display:grid;grid-template-columns:1fr 290px;gap:clamp(24px,5vw,72px);margin-top:40px;align-items:start}
+.prose{max-width:68ch;font-size:1.16rem}
+.prose h2{margin:1.7em 0 .5em;padding-top:.5em;border-top:1px solid var(--line)}
+.prose>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.facts{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:20px 22px;position:sticky;top:76px}
+.facts h2{font-size:1.15rem;margin-bottom:10px}
+.facts dl{margin:0}
+.facts dt{font-size:.8rem;color:var(--muted);margin-top:12px}
+.facts dd{margin:0;font-weight:500;line-height:1.45}
+blockquote{margin:1.6em 0;padding:0;padding-inline-start:22px;border-inline-start:4px solid var(--accent);font-family:var(--serif);font-size:1.55rem;line-height:1.4}
+blockquote footer{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin-top:8px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.rel a{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;text-decoration:none;font-size:.95rem;line-height:1.3}
+.rel a:hover{border-color:var(--ink)}
+.rel .pic{width:46px;height:46px;border-radius:50%;flex:none}
+.rel .pic .init{font-size:1rem}
+.rel small{display:block;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.pn a{color:inherit;text-decoration:none;max-width:46%}
+.pn a small{display:block;color:var(--muted);font-size:.8rem}
+.pn a b{font-family:var(--serif);font-size:1.3rem}
+.pn a:hover b{color:var(--accent-ink)}
+.pn .nx{text-align:end;margin-inline-start:auto}
+
+/* study + quiz */
+.stage{max-width:680px;margin:0 auto}
+.prog{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--muted);margin-bottom:18px}
+.prog .track{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:clamp(22px,5vw,44px);text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fc .pic{width:min(260px,70%);aspect-ratio:4/5;margin:0 auto 6px}
+.fc h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900}
+.fc .q{font-family:var(--serif);font-size:1.5rem;line-height:1.35}
+.fc .back{border-top:1px dashed var(--line);margin-top:14px;padding-top:18px;animation:in .25s ease;text-align:start}
+.fc .back h2{text-align:center}
+.fc .back .sub{text-align:center;font-size:1.1rem;margin-bottom:10px}
+.fc dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:1rem}
+.fc dt{color:var(--muted);font-size:.88rem}
+.fc dd{margin:0;font-weight:500}
+.fc .sm{font-size:1rem;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.rate button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 4px;line-height:1.3}
+.rate button:hover{border-color:var(--ink)}
+.rate small{display:block;color:var(--muted);font-size:.78rem}
+.rate .r0 b{color:var(--bad)} .rate .r2 b{color:var(--good)}
+.wide{width:100%;justify-content:center;margin-top:18px;padding:14px}
+.hint{text-align:center;font-size:.8rem;color:var(--muted);margin-top:12px}
+.center{text-align:center;max-width:640px;margin:8vh auto 0}
+.center .lede{margin-inline:auto}
+.center .cta{justify-content:center}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;gap:12px;align-items:baseline;text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:13px 18px;font-size:1.05rem;line-height:1.4}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt kbd{font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+.opt.ok{border-color:var(--good);background:color-mix(in oklab,var(--good) 14%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 12%,var(--surface))}
+.opt[disabled]{cursor:default}
+.score{font-family:var(--serif);font-weight:900;font-size:clamp(4rem,14vw,7rem);line-height:1;color:var(--accent-ink)}
+.miss{text-align:start;margin-top:32px}
+.miss li{margin-bottom:10px;line-height:1.5}
+
+/* wikipedia */
+.wbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.wbar .sbox{flex:1;min-width:200px;position:relative}
+.wbar .sbox input{width:100%;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.sug{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:none}
+.sug.show{display:block}
+.sug a{display:block;padding:9px 18px;color:var(--ink);text-decoration:none}
+.sug a:hover,.sug a.hl{background:var(--accent-soft)}
+.whero{max-width:760px;margin:0 auto}
+.whero .sbox{position:relative;margin-top:24px}
+.whero .sbox input{width:100%;padding:14px 24px;font-size:1.15rem;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.rcard{max-width:820px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) 1fr}
+.rcard .pic{min-height:320px;border-radius:0}
+.rcard .body{padding:clamp(22px,4vw,40px)}
+.rcard h1{font-size:clamp(1.8rem,4.5vw,2.8rem)}
+.rcard .ext{margin:14px 0 0;line-height:1.7}
+.loading{color:var(--muted);text-align:center;padding:15vh 0;font-family:var(--serif);font-size:1.3rem}
+.article{max-width:760px;margin:0 auto}
+.article>h1{margin-bottom:8px}
+.article .src{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+.toc{border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin-bottom:28px;background:var(--surface);font-size:.95rem}
+.toc summary{cursor:pointer;font-weight:500}
+.toc ol{margin:8px 0 4px;padding-inline-start:22px;columns:2;column-gap:28px}
+.toc button{background:none;border:0;padding:1px 0;color:var(--accent-ink);text-align:start}
+.toc button:hover{text-decoration:underline}
+.wtext{font-size:1.14rem;line-height:1.85;overflow-wrap:break-word}
+.wtext::after{content:"";display:block;clear:both}
+.wtext h2{font-size:1.75rem;margin:1.6em 0 .5em;padding-bottom:.2em;border-bottom:1px solid var(--line);clear:both}
+.wtext h3{font-size:1.35rem;margin:1.4em 0 .4em}
+.wtext h4{font-family:var(--sans);font-size:1.1rem;margin:1.2em 0 .3em}
+.wtext img{height:auto;border-radius:4px;background:#fff}
+.wtext figure,.wtext .thumb{float:left;clear:left;margin:6px 22px 14px 0;max-width:46%;font-size:.84rem;color:var(--muted);line-height:1.45}
+.wtext figure img,.wtext .thumb img{display:block;margin-bottom:5px}
+.wtext table{border-collapse:collapse;font-size:.92rem;line-height:1.5;margin:14px 0}
+.wtext .tw{overflow-x:auto;max-width:100%}
+.wtext .tw>table{margin:0}
+.wtext .tw{margin:14px 0}
+.wtext th,.wtext td{border:1px solid var(--line);padding:5px 9px;vertical-align:top}
+.wtext th{background:var(--accent-soft);font-weight:500}
+.wtext table.infobox,.wtext .infobox{float:left;clear:left;width:300px;max-width:100%;margin:4px 26px 18px 0;background:var(--surface);font-size:.86rem}
+.wtext .infobox img{max-width:100%}
+.wtext sup{font-size:.68em;line-height:0}
+.wtext [data-anchor]{color:var(--accent-ink);cursor:pointer}
+.wtext .hatnote,.wtext .rellink{color:var(--muted);font-size:.95rem;font-style:italic;margin-bottom:.8em}
+.wtext .reflist,.wtext .references,.wtext .mw-references-wrap{font-size:.86rem;line-height:1.6}
+.wtext ul,.wtext ol{padding-inline-start:26px}
+.wtext .gallery{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;font-size:.84rem}
+.wtext .gallery li{max-width:200px}
+.wtext .mw-highlight,.wtext pre{direction:ltr;text-align:left;overflow-x:auto;font-size:.85rem}
+.flash{animation:flash 1.4s ease}
+@keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
+
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#drop{position:fixed;inset:12px;z-index:60;border:3px dashed var(--accent-ink);border-radius:18px;background:color-mix(in oklab,var(--bg) 90%,transparent);display:none;place-items:center;font-family:var(--serif);font-size:2rem;font-weight:700}
+#drop.show{display:grid}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  .phead,.ehead,.ebody,.rcard{grid-template-columns:1fr}
+  .phead .pic{order:-1}
+  .ehead .pic{max-width:320px}
+  .facts{position:static;order:-1}
+  .rcard .pic{min-height:0;aspect-ratio:16/10}
+  .wtext figure,.wtext .thumb,.wtext table.infobox,.wtext .infobox{float:none;max-width:100%;width:auto;margin:14px 0}
+  .toc ol{columns:1}
+  .top a.nav{padding:6px 8px}
+  .search{max-width:none;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">לומדה<i>.</i></a>
+  <a class="nav" data-nav="lib" href="#/">ספרייה</a>
+  <a class="nav" data-nav="wiki" href="#/wiki">ויקיפדיה</a>
+  <button class="dice" data-act="random" title="ערך אקראי (R)">ערך אקראי</button>
+  <button data-act="theme" title="מצב בהיר / כהה" aria-label="החלף מצב בהיר או כהה">◐</button>
+</header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<div id="drop">שחרר כאן קובץ חבילה</div>
+<input type="file" id="file" accept=".json,application/json" multiple hidden>
+<script type="application/json" id="sample-pack">{
+  "format": "learnpack/1",
+  "id": "israel-prime-ministers",
+  "title": "ראשי ממשלת ישראל",
+  "subtitle": "מ-1948 ועד היום",
+  "description": "ארבעה-עשר האנשים שעמדו בראש ממשלת ישראל, לפי סדר כניסתם הראשונה לתפקיד. המידע מעודכן לאמצע 2026.",
+  "accent": "#1f4e8c",
+  "cover": { "wiki": "ראש ממשלת ישראל" },
+  "entityLabel": { "one": "ראש הממשלה", "many": "ראשי ממשלה" },
+  "fields": [
+    { "key": "term", "label": "תקופת כהונה", "type": "text", "onCard": true, "quiz": true },
+    { "key": "party", "label": "מפלגה", "type": "text", "onCard": true, "quiz": true },
+    { "key": "born", "label": "שנת לידה", "type": "year" },
+    { "key": "died", "label": "שנת פטירה", "type": "year" },
+    { "key": "birthplace", "label": "מקום לידה", "type": "text", "quiz": true }
+  ],
+  "entities": [
+    {
+      "id": "ben-gurion",
+      "name": "דוד בן-גוריון",
+      "subtitle": "ראש הממשלה הראשון ומכריז המדינה",
+      "order": 1,
+      "wiki": "דוד בן-גוריון",
+      "summary": "מנהיג היישוב היהודי בארץ ישראל שהכריז על הקמת המדינה ב-1948, והוביל אותה בשנותיה הראשונות כראש ממשלה וכשר ביטחון.",
+      "tags": ["מפא\"י", "דור המייסדים"],
+      "facts": { "term": "1948–1954, 1955–1963", "party": "מפא\"י", "born": 1886, "died": 1973, "birthplace": "פלונסק, פולין" },
+      "sections": [
+        { "title": "רקע", "body": "עלה לארץ ישראל ב-1906 ועבד כפועל חקלאי. היה ממקימי ההסתדרות ועמד בראשה, ולאחר מכן כיהן כיושב ראש הנהלת הסוכנות היהודית. בתפקיד זה הוביל את המאבק להקמת מדינה." },
+        { "title": "כהונתו", "body": "בשנותיו כראש ממשלה עוצבו מוסדות המדינה: צה\"ל הוקם כצבא אחד ופורקו המחתרות, נקלטה **עלייה המונית** שהכפילה את האוכלוסייה, ונחתם הסכם השילומים עם גרמניה המערבית. בסוף 1953 פרש לשדה בוקר שבנגב, וחזר לתפקיד ב-1955." }
+      ],
+      "events": [
+        { "date": "1948-05-14", "title": "הכרזת העצמאות", "description": "בן-גוריון קורא את מגילת העצמאות בתל אביב.", "wiki": "הכרזת העצמאות" },
+        { "date": "1948", "title": "מלחמת העצמאות", "description": "הוביל את המדינה במלחמה כראש ממשלה וכשר ביטחון.", "wiki": "מלחמת העצמאות" },
+        { "date": "1952", "title": "הסכם השילומים", "description": "הסכם עם גרמניה המערבית שעורר מחאה ציבורית סוערת.", "wiki": "הסכם השילומים" },
+        { "date": "1956", "title": "מבצע קדש", "description": "מערכה בסיני בשיתוף בריטניה וצרפת.", "wiki": "מלחמת סיני" },
+        { "date": "1960", "title": "לכידת אדולף אייכמן", "description": "בן-גוריון מודיע בכנסת שאייכמן נלכד והובא לישראל." }
+      ],
+      "quotes": [
+        { "text": "בישראל, כדי להיות ריאליסט אתה חייב להאמין בניסים.", "source": "מיוחס לבן-גוריון, ריאיון טלוויזיוני, 1956" }
+      ],
+      "related": [ { "id": "sharett", "label": "החליף אותו ב-1954" }, { "id": "eshkol", "label": "יורשו ב-1963" } ]
+    },
+    {
+      "id": "sharett",
+      "name": "משה שרת",
+      "subtitle": "הדיפלומט שבין שתי כהונות בן-גוריון",
+      "order": 2,
+      "wiki": "משה שרת",
+      "summary": "שר החוץ הראשון של ישראל, שכיהן כראש ממשלה כשנתיים וייצג קו מדיני מתון יותר מזה של בן-גוריון.",
+      "tags": ["מפא\"י", "דור המייסדים"],
+      "facts": { "term": "1954–1955", "party": "מפא\"י", "born": 1894, "died": 1965, "birthplace": "חרסון, אוקראינה" },
+      "sections": [
+        { "title": "רקע", "body": "עמד בראש המחלקה המדינית של הסוכנות היהודית, ועם קום המדינה מונה לשר החוץ הראשון. הוא שהניף את דגל ישראל באו\"ם ב-1949." },
+        { "title": "כהונתו", "body": "כהונתו עמדה בסימן מתח בין גישתו הדיפלומטית לבין מערכת הביטחון. **פרשת לבון** (\"העסק הביש\") התפוצצה בתקופתו. ב-1955 חזר בן-גוריון לראשות הממשלה, ושרת המשיך כשר חוץ עד 1956." }
+      ],
+      "events": [
+        { "date": "1954", "title": "העסק הביש", "description": "כישלון רשת חבלה ישראלית במצרים, שהוביל לפרשת לבון.", "wiki": "העסק הביש" },
+        { "date": "1955-02", "title": "פעולת עזה", "description": "פעולת תגמול רחבה של צה\"ל נגד הצבא המצרי בעזה." }
+      ],
+      "related": [ { "id": "ben-gurion", "label": "קודמו ויורשו" } ]
+    },
+    {
+      "id": "eshkol",
+      "name": "לוי אשכול",
+      "subtitle": "ראש הממשלה במלחמת ששת הימים",
+      "order": 3,
+      "wiki": "לוי אשכול",
+      "summary": "איש התיישבות וכלכלה שהוביל את ישראל בשנות השישים, כולל במלחמת ששת הימים. נפטר במהלך כהונתו.",
+      "tags": ["מפא\"י", "העבודה", "דור המייסדים"],
+      "facts": { "term": "1963–1969", "party": "מפא\"י", "born": 1895, "died": 1969, "birthplace": "אורטובה, אוקראינה" },
+      "sections": [
+        { "title": "רקע", "body": "היה ממייסדי קיבוץ דגניה ב' ומקים חברת המים \"מקורות\". כיהן כשר האוצר במשך יותר מעשור לפני שנבחר לראשות הממשלה." },
+        { "title": "כהונתו", "body": "בתקופתו בוטל הממשל הצבאי על ערביי ישראל, הופעל המוביל הארצי וכוננו יחסים עם גרמניה המערבית. ערב מלחמת ששת הימים הקים **ממשלת אחדות לאומית** ומסר את תיק הביטחון למשה דיין." }
+      ],
+      "events": [
+        { "date": "1964", "title": "הפעלת המוביל הארצי", "description": "מפעל המים שמוליך מים מהכנרת לדרום הארץ.", "wiki": "המוביל הארצי" },
+        { "date": "1965", "title": "כינון יחסים עם גרמניה המערבית", "description": "יחסים דיפלומטיים מלאים, עשרים שנה אחרי השואה." },
+        { "date": "1966", "title": "ביטול הממשל הצבאי", "description": "סיום הממשל הצבאי שהוטל על ערביי ישראל מאז 1948." },
+        { "date": "1967-06", "title": "מלחמת ששת הימים", "description": "ישראל כובשת את סיני, רצועת עזה, הגדה המערבית ורמת הגולן.", "wiki": "מלחמת ששת הימים" }
+      ],
+      "related": [ { "id": "ben-gurion", "label": "קודמו" }, { "id": "meir", "label": "יורשתו" } ]
+    },
+    {
+      "id": "meir",
+      "name": "גולדה מאיר",
+      "subtitle": "האישה היחידה שכיהנה בתפקיד",
+      "order": 4,
+      "wiki": "גולדה מאיר",
+      "summary": "גדלה בארצות הברית, הייתה שרת העבודה ושרת החוץ, ונבחרה לראשות הממשלה בגיל 70. כהונתה הסתיימה בעקבות מלחמת יום הכיפורים.",
+      "tags": ["העבודה", "דור המייסדים"],
+      "facts": { "term": "1969–1974", "party": "המערך", "born": 1898, "died": 1978, "birthplace": "קייב, אוקראינה" },
+      "sections": [
+        { "title": "רקע", "body": "נולדה בקייב וגדלה במילווקי שבארצות הברית. עלתה לארץ ב-1921. הייתה השגרירה הראשונה של ישראל בברית המועצות, שרת העבודה ושרת החוץ." },
+        { "title": "כהונתה", "body": "נבחרה לאחר מותו של אשכול. המלחמה שפרצה באוקטובר 1973 הפתיעה את ישראל. **ועדת אגרנט** לא הטילה עליה אחריות אישית, אך המחאה הציבורית הובילה להתפטרותה באפריל 1974." }
+      ],
+      "events": [
+        { "date": "1970-08", "title": "סיום מלחמת ההתשה", "description": "הפסקת אש עם מצרים לאורך תעלת סואץ.", "wiki": "מלחמת ההתשה" },
+        { "date": "1972-09", "title": "טבח הספורטאים במינכן", "description": "אחד-עשר חברי המשלחת האולימפית נרצחו בידי מחבלים.", "wiki": "טבח מינכן" },
+        { "date": "1973-10", "title": "מלחמת יום הכיפורים", "description": "מתקפת פתע של מצרים וסוריה ביום הכיפורים.", "wiki": "מלחמת יום הכיפורים" },
+        { "date": "1974-04", "title": "דוח הביניים של ועדת אגרנט", "description": "בעקבות הדוח והמחאה הציבורית מודיעה מאיר על התפטרותה.", "wiki": "ועדת אגרנט" }
+      ],
+      "related": [ { "id": "eshkol", "label": "קודמה" }, { "id": "rabin", "label": "יורשה" } ]
+    },
+    {
+      "id": "rabin",
+      "name": "יצחק רבין",
+      "subtitle": "הרמטכ\"ל שחתם על הסכמי אוסלו",
+      "order": 5,
+      "wiki": "יצחק רבין",
+      "summary": "ראש הממשלה הראשון שנולד בארץ. רמטכ\"ל מלחמת ששת הימים, שבכהונתו השנייה חתם על הסכמי אוסלו ועל הסכם השלום עם ירדן, ונרצח ב-1995.",
+      "tags": ["העבודה", "רמטכ\"ל לשעבר", "פרס נובל לשלום"],
+      "facts": { "term": "1974–1977, 1992–1995", "party": "העבודה", "born": 1922, "died": 1995, "birthplace": "ירושלים" },
+      "sections": [
+        { "title": "רקע", "body": "לחם בפלמ\"ח ופיקד על חטיבת הראל במלחמת העצמאות. כיהן כרמטכ\"ל במלחמת ששת הימים, ולאחר מכן כשגריר בוושינגטון." },
+        { "title": "כהונה ראשונה", "body": "נבחר אחרי התפטרות גולדה מאיר. בתקופתו בוצע **מבצע אנטבה**. התפטר ב-1977 בעקבות חשיפת חשבון דולרים של רעייתו בארצות הברית, שהיה אז בניגוד לחוק." },
+        { "title": "כהונה שנייה", "body": "חזר לשלטון ב-1992. חתם על הסכמי אוסלו עם אש\"ף ועל הסכם שלום עם ירדן. ב-4 בנובמבר 1995 נרצח בידי מתנקש יהודי בתום עצרת שלום בתל אביב." }
+      ],
+      "events": [
+        { "date": "1976-07-04", "title": "מבצע אנטבה", "description": "חילוץ בני הערובה ממטוס אייר פראנס שנחטף לאוגנדה.", "wiki": "מבצע יונתן" },
+        { "date": "1993-09-13", "title": "הסכם אוסלו", "description": "חתימת הצהרת העקרונות עם אש\"ף על מדשאת הבית הלבן.", "wiki": "הסכמי אוסלו" },
+        { "date": "1994-10-26", "title": "הסכם השלום עם ירדן", "description": "הסכם השלום השני של ישראל עם מדינה ערבית.", "wiki": "הסכם השלום בין ישראל לירדן" },
+        { "date": "1994-12", "title": "פרס נובל לשלום 1994", "description": "הוענק לרבין, לשמעון פרס וליאסר ערפאת." },
+        { "date": "1995-11-04", "title": "רצח רבין", "description": "נורה למוות בתום עצרת בכיכר מלכי ישראל בתל אביב.", "wiki": "רצח יצחק רבין" }
+      ],
+      "quotes": [
+        { "text": "אנו אומרים לכם היום בקול רם וצלול: די לדמים ולדמעות. די!", "source": "נאום בטקס חתימת הסכם אוסלו, 1993" }
+      ],
+      "related": [ { "id": "meir", "label": "קודמתו ב-1974" }, { "id": "begin", "label": "יורשו ב-1977" }, { "id": "shamir", "label": "קודמו ב-1992" }, { "id": "peres", "label": "יורשו ב-1995" } ]
+    },
+    {
+      "id": "begin",
+      "name": "מנחם בגין",
+      "subtitle": "מנהיג המהפך וחותם השלום עם מצרים",
+      "order": 6,
+      "wiki": "מנחם בגין",
+      "summary": "מפקד האצ\"ל ומנהיג האופוזיציה במשך כמעט שלושים שנה. ניצחונו ב-1977 סיים את שלטון תנועת העבודה, ושנתיים לאחר מכן חתם על הסכם השלום עם מצרים.",
+      "tags": ["הליכוד", "פרס נובל לשלום"],
+      "facts": { "term": "1977–1983", "party": "הליכוד", "born": 1913, "died": 1992, "birthplace": "בריסק, בלארוס" },
+      "sections": [
+        { "title": "רקע", "body": "עמד בראש בית\"ר בפולין, נכלא בידי הסובייטים והגיע לארץ ב-1942. פיקד על האצ\"ל במאבק נגד השלטון הבריטי, ואחרי קום המדינה הקים את תנועת החרות." },
+        { "title": "כהונתו", "body": "הבחירות ב-1977 זכו לכינוי **\"המהפך\"**. בגין אירח את נשיא מצרים סאדאת בירושלים, וחתם על הסכמי קמפ דייוויד ועל הסכם השלום, שכלל נסיגה מלאה מסיני. ב-1982 פתח במלחמת לבנון, ולאחר שהתארכה התפטר ופרש מהחיים הציבוריים." }
+      ],
+      "events": [
+        { "date": "1977-05-17", "title": "המהפך", "description": "הליכוד מנצח בבחירות לראשונה.", "wiki": "המהפך" },
+        { "date": "1977-11", "title": "ביקור סאדאת בירושלים", "description": "נשיא מצרים נואם בכנסת." },
+        { "date": "1979-03-26", "title": "הסכם השלום עם מצרים", "description": "הסכם השלום הראשון של ישראל עם מדינה ערבית.", "wiki": "הסכם השלום בין ישראל למצרים" },
+        { "date": "1981-06-07", "title": "הפצצת הכור בעיראק", "description": "חיל האוויר משמיד את הכור הגרעיני ליד בגדאד.", "wiki": "מבצע אופרה" },
+        { "date": "1982-06", "title": "מלחמת לבנון הראשונה", "description": "מבצע שלום הגליל, שהתרחב למלחמה ממושכת.", "wiki": "מלחמת לבנון הראשונה" }
+      ],
+      "related": [ { "id": "rabin", "label": "קודמו" }, { "id": "shamir", "label": "יורשו" } ]
+    },
+    {
+      "id": "shamir",
+      "name": "יצחק שמיר",
+      "subtitle": "איש הלח\"י והמוסד שהגיע לוועידת מדריד",
+      "order": 7,
+      "wiki": "יצחק שמיר",
+      "summary": "ממפקדי הלח\"י ואיש המוסד לשעבר. כיהן פעמיים, חלק מהזמן בממשלת אחדות ברוטציה עם שמעון פרס, והוביל את ישראל במלחמת המפרץ.",
+      "tags": ["הליכוד"],
+      "facts": { "term": "1983–1984, 1986–1992", "party": "הליכוד", "born": 1915, "died": 2012, "birthplace": "רוז'ינוי, בלארוס" },
+      "sections": [
+        { "title": "רקע", "body": "עלה לארץ ב-1935, היה מראשי הלח\"י ולאחר קום המדינה שירת במוסד. נכנס לפוליטיקה בשנות השבעים, והיה יושב ראש הכנסת ושר החוץ." },
+        { "title": "כהונתו", "body": "אחרי בחירות 1984 הוקמה **ממשלת אחדות לאומית** ברוטציה: פרס כיהן בשנתיים הראשונות ושמיר אחריו. בתקופתו פרצה האינתיפאדה הראשונה, החלה העלייה הגדולה מברית המועצות, וישראל נמנעה מתגובה לירי הטילים מעיראק." }
+      ],
+      "events": [
+        { "date": "1987-12", "title": "פרוץ האינתיפאדה הראשונה", "description": "התקוממות פלסטינית בגדה המערבית וברצועת עזה.", "wiki": "האינתיפאדה הראשונה" },
+        { "date": "1991-01", "title": "מלחמת המפרץ", "description": "עיראק יורה טילי סקאד על ישראל, וישראל מבליגה.", "wiki": "מלחמת המפרץ" },
+        { "date": "1991-05", "title": "מבצע שלמה", "description": "העלאת יותר מ-14 אלף מיהודי אתיופיה ביממה וחצי.", "wiki": "מבצע שלמה" },
+        { "date": "1991-10", "title": "ועידת מדריד", "description": "ועידת שלום בהשתתפות ישראל, מדינות ערב ונציגות פלסטינית.", "wiki": "ועידת מדריד" }
+      ],
+      "related": [ { "id": "begin", "label": "קודמו ב-1983" }, { "id": "peres", "label": "שותפו לרוטציה" }, { "id": "rabin", "label": "יורשו ב-1992" } ]
+    },
+    {
+      "id": "peres",
+      "name": "שמעון פרס",
+      "subtitle": "שבעה עשורים בחיים הציבוריים",
+      "order": 8,
+      "wiki": "שמעון פרס",
+      "summary": "מבוני מערכת הביטחון בצעירותו, ראש ממשלה פעמיים, חתן פרס נובל לשלום, ובסוף דרכו נשיא המדינה התשיעי.",
+      "tags": ["העבודה", "פרס נובל לשלום", "נשיא המדינה"],
+      "facts": { "term": "1984–1986, 1995–1996", "party": "העבודה", "born": 1923, "died": 2016, "birthplace": "וישנייבה, בלארוס" },
+      "sections": [
+        { "title": "רקע", "body": "עלה לארץ ב-1934. בשנות החמישים היה מנכ\"ל משרד הביטחון, ומילא תפקיד מרכזי בקשרי הרכש עם צרפת ובהקמת הכור בדימונה." },
+        { "title": "כהונתו", "body": "בכהונתו הראשונה, בממשלת האחדות, הונהגה **תוכנית הייצוב הכלכלית** שבלמה אינפלציה של מאות אחוזים, וצה\"ל נסוג לרצועת הביטחון בדרום לבנון. חזר לתפקיד אחרי רצח רבין והפסיד בבחירות 1996. בשנים 2007–2014 כיהן כנשיא המדינה." }
+      ],
+      "events": [
+        { "date": "1985-07", "title": "תוכנית הייצוב הכלכלית", "description": "תוכנית חירום לבלימת ההיפר-אינפלציה.", "wiki": "תוכנית הייצוב הכלכלית של 1985" },
+        { "date": "1985", "title": "נסיגה לרצועת הביטחון", "description": "צה\"ל נסוג מרוב שטח לבנון." },
+        { "date": "1994-12", "title": "פרס נובל לשלום 1994", "description": "הוענק לפרס, ליצחק רבין וליאסר ערפאת." },
+        { "date": "1996-04", "title": "מבצע ענבי זעם", "description": "מבצע צבאי נגד חזבאללה בלבנון.", "wiki": "מבצע ענבי זעם" }
+      ],
+      "related": [ { "id": "shamir", "label": "שותפו לרוטציה" }, { "id": "rabin", "label": "קודמו ב-1995" }, { "id": "netanyahu", "label": "יורשו ב-1996" } ]
+    },
+    {
+      "id": "netanyahu",
+      "name": "בנימין נתניהו",
+      "subtitle": "ראש הממשלה שכיהן הכי הרבה זמן",
+      "order": 9,
+      "wiki": "בנימין נתניהו",
+      "summary": "ראש הממשלה הראשון שנולד אחרי קום המדינה, ומי שכיהן בתפקיד תקופה ארוכה יותר מכל קודמיו, בשלוש כהונות נפרדות.",
+      "tags": ["הליכוד"],
+      "facts": { "term": "1996–1999, 2009–2021, 2022 ואילך", "party": "הליכוד", "born": 1949, "birthplace": "תל אביב" },
+      "sections": [
+        { "title": "רקע", "body": "שירת בסיירת מטכ\"ל, למד בארצות הברית והיה שגריר ישראל באו\"ם. נבחר לראשות הליכוד ב-1993." },
+        { "title": "כהונותיו", "body": "ב-1996 ניצח בבחירות הישירות הראשונות לראשות הממשלה. בכהונתו הראשונה נחתמו הסכם חברון והסכם ואי. חזר לשלטון ב-2009 וכיהן ברציפות עד 2021. בתקופה זו נחתמו **הסכמי אברהם**. שב לתפקיד בסוף 2022, וב-7 באוקטובר 2023 פרצה מלחמה בעקבות מתקפת חמאס." }
+      ],
+      "events": [
+        { "date": "1997-01", "title": "הסכם חברון", "description": "העברת רוב שטח העיר חברון לשליטה פלסטינית." },
+        { "date": "1998-10", "title": "הסכם ואי", "description": "הסכם להמשך יישום הסכמי אוסלו." },
+        { "date": "2011-10", "title": "עסקת שליט", "description": "שחרור החייל גלעד שליט תמורת 1,027 אסירים.", "wiki": "עסקת שליט" },
+        { "date": "2020-09", "title": "הסכמי אברהם", "description": "הסכמי נורמליזציה עם איחוד האמירויות ובחריין.", "wiki": "הסכמי אברהם" },
+        { "date": "2023-10-07", "title": "מתקפת 7 באוקטובר", "description": "מתקפת חמאס על יישובי הדרום ופרוץ המלחמה.", "wiki": "מתקפת הפתע על ישראל (2023)" }
+      ],
+      "related": [ { "id": "peres", "label": "קודמו ב-1996" }, { "id": "barak", "label": "יורשו ב-1999" }, { "id": "olmert", "label": "קודמו ב-2009" }, { "id": "bennett", "label": "יורשו ב-2021" }, { "id": "lapid", "label": "קודמו ב-2022" } ]
+    },
+    {
+      "id": "barak",
+      "name": "אהוד ברק",
+      "subtitle": "החייל המעוטר שהוציא את צה\"ל מלבנון",
+      "order": 10,
+      "wiki": "אהוד ברק",
+      "summary": "רמטכ\"ל לשעבר ומהחיילים המעוטרים בתולדות צה\"ל. בכהונה קצרה הוציא את צה\"ל מלבנון וניסה להגיע להסדר קבע עם הפלסטינים.",
+      "tags": ["העבודה", "רמטכ\"ל לשעבר"],
+      "facts": { "term": "1999–2001", "party": "ישראל אחת (העבודה)", "born": 1942, "birthplace": "משמר השרון" },
+      "sections": [
+        { "title": "רקע", "body": "פיקד על סיירת מטכ\"ל והשתתף במבצעים נועזים. כיהן כרמטכ\"ל בשנים 1991–1995, ונכנס לפוליטיקה כשר בממשלת רבין." },
+        { "title": "כהונתו", "body": "ניצח את נתניהו בבחירות 1999. במאי 2000 נסוג צה\"ל מרצועת הביטחון בלבנון. **ועידת קמפ דייוויד** עם ערפאת הסתיימה ללא הסכם, וזמן קצר לאחר מכן פרצה האינתיפאדה השנייה. ברק הפסיד בבחירות המיוחדות ב-2001." }
+      ],
+      "events": [
+        { "date": "2000-05", "title": "הנסיגה מלבנון", "description": "צה\"ל יוצא מרצועת הביטחון אחרי 18 שנה.", "wiki": "נסיגת צה\"ל מרצועת הביטחון" },
+        { "date": "2000-07", "title": "ועידת קמפ דייוויד 2000", "description": "פסגה עם ערפאת וקלינטון שהסתיימה ללא הסכם.", "wiki": "ועידת קמפ דייוויד (2000)" },
+        { "date": "2000-09", "title": "פרוץ האינתיפאדה השנייה", "description": "גל אלימות ממושך בין ישראל לפלסטינים.", "wiki": "האינתיפאדה השנייה" }
+      ],
+      "related": [ { "id": "netanyahu", "label": "קודמו" }, { "id": "sharon", "label": "יורשו" } ]
+    },
+    {
+      "id": "sharon",
+      "name": "אריאל שרון",
+      "subtitle": "הגנרל שהוביל את ההתנתקות",
+      "order": 11,
+      "wiki": "אריאל שרון",
+      "summary": "מפקד צבאי שנוי במחלוקת ופוליטיקאי ותיק מהימין, שכראש ממשלה פינה את כל היישובים הישראליים מרצועת עזה ופרש מהליכוד כדי להקים את קדימה.",
+      "tags": ["הליכוד", "קדימה"],
+      "facts": { "term": "2001–2006", "party": "הליכוד, ואחר כך קדימה", "born": 1928, "died": 2014, "birthplace": "כפר מל\"ל" },
+      "sections": [
+        { "title": "רקע", "body": "הקים את יחידה 101, פיקד על אוגדה במלחמת ששת הימים, ובמלחמת יום הכיפורים הוביל את צליחת תעלת סואץ. כשר הביטחון במלחמת לבנון הראשונה נאלץ לעזוב את התפקיד בעקבות מסקנות ועדת כהן." },
+        { "title": "כהונתו", "body": "נבחר בשיא האינתיפאדה השנייה. הורה על **מבצע חומת מגן** ועל הקמת גדר ההפרדה. ב-2005 ביצע את תוכנית ההתנתקות. בינואר 2006 לקה בשבץ מוחי ושקע בתרדמת עד מותו ב-2014." }
+      ],
+      "events": [
+        { "date": "2002-03", "title": "מבצע חומת מגן", "description": "מבצע צבאי רחב בערי הגדה המערבית.", "wiki": "מבצע חומת מגן" },
+        { "date": "2005-08", "title": "תוכנית ההתנתקות", "description": "פינוי כל היישובים מרצועת עזה וארבעה יישובים בצפון השומרון.", "wiki": "תוכנית ההתנתקות" },
+        { "date": "2005-11", "title": "הקמת מפלגת קדימה", "description": "שרון פורש מהליכוד ומקים מפלגת מרכז." },
+        { "date": "2006-01", "title": "השבץ המוחי", "description": "שרון מאבד את הכרתו, וסמכויותיו עוברות לאהוד אולמרט." }
+      ],
+      "related": [ { "id": "barak", "label": "קודמו" }, { "id": "olmert", "label": "יורשו" } ]
+    },
+    {
+      "id": "olmert",
+      "name": "אהוד אולמרט",
+      "subtitle": "ראש עיריית ירושלים שירש את שרון",
+      "order": 12,
+      "wiki": "אהוד אולמרט",
+      "summary": "ראש עיריית ירושלים לשעבר, שנכנס לתפקיד אחרי השבץ של שרון. כהונתו כללה שתי מערכות צבאיות ומשא ומתן מדיני, והסתיימה על רקע חקירות פליליות.",
+      "tags": ["קדימה"],
+      "facts": { "term": "2006–2009", "party": "קדימה", "born": 1945, "birthplace": "בנימינה" },
+      "sections": [
+        { "title": "רקע", "body": "נבחר לכנסת בגיל 28 מטעם הליכוד. כיהן כראש עיריית ירושלים במשך עשור, ואחר כך כשר וכממלא מקום ראש הממשלה בממשלת שרון." },
+        { "title": "כהונתו", "body": "חודשים ספורים אחרי שנבחר פרצה **מלחמת לבנון השנייה**. בתקופתו הושמד הכור הגרעיני בסוריה, התקיימה ועידת אנאפוליס ובוצע מבצע עופרת יצוקה בעזה. התפטר בעקבות חקירות שחיתות, ולימים הורשע וריצה עונש מאסר." }
+      ],
+      "events": [
+        { "date": "2006-07", "title": "מלחמת לבנון השנייה", "description": "מלחמה בת 34 ימים מול חזבאללה.", "wiki": "מלחמת לבנון השנייה" },
+        { "date": "2007-09", "title": "השמדת הכור בסוריה", "description": "תקיפת כור גרעיני בדיר א-זור. ישראל אישרה זאת רשמית רק ב-2018.", "wiki": "מבצע מחוץ לקופסה" },
+        { "date": "2007-11", "title": "ועידת אנאפוליס", "description": "חידוש המשא ומתן עם הרשות הפלסטינית.", "wiki": "ועידת אנאפוליס" },
+        { "date": "2008-12", "title": "מבצע עופרת יצוקה", "description": "מבצע צבאי נגד חמאס ברצועת עזה.", "wiki": "מבצע עופרת יצוקה" }
+      ],
+      "related": [ { "id": "sharon", "label": "קודמו" }, { "id": "netanyahu", "label": "יורשו" } ]
+    },
+    {
+      "id": "bennett",
+      "name": "נפתלי בנט",
+      "subtitle": "ראש \"ממשלת השינוי\"",
+      "order": 13,
+      "wiki": "נפתלי בנט",
+      "summary": "יזם היי-טק לשעבר וראש הממשלה הראשון שחובש כיפה. עמד בראש קואליציה רחבה של שמונה מפלגות, שסיימה שתים-עשרה שנות שלטון רצופות של נתניהו.",
+      "tags": ["ימינה", "ממשלת השינוי"],
+      "facts": { "term": "2021–2022", "party": "ימינה", "born": 1972, "birthplace": "חיפה" },
+      "sections": [
+        { "title": "רקע", "body": "שירת כקצין בסיירת מטכ\"ל ובמגלן, הקים חברת תוכנה ומכר אותה. נכנס לפוליטיקה כראש הבית היהודי, וכיהן כשר החינוך וכשר הביטחון." },
+        { "title": "כהונתו", "body": "הקים עם יאיר לפיד ממשלת רוטציה, שכללה לראשונה מפלגה ערבית בקואליציה. הממשלה העבירה **תקציב מדינה** ראשון אחרי יותר משלוש שנים. לאחר שאיבדה את הרוב בכנסת, התפזרה הכנסת ולפיד החליף אותו." }
+      ],
+      "events": [
+        { "date": "2021-06-13", "title": "השבעת ממשלת השינוי", "description": "הממשלה ה-36 מושבעת ברוב של קול אחד.", "wiki": "ממשלת ישראל השלושים ושש" },
+        { "date": "2021-11", "title": "אישור תקציב המדינה", "description": "התקציב הראשון שאושר מאז 2018." },
+        { "date": "2022-03", "title": "ניסיון תיווך במוסקבה", "description": "בנט נפגש עם פוטין זמן קצר אחרי הפלישה לאוקראינה." },
+        { "date": "2022-06", "title": "פיזור הכנסת ה-24", "description": "הקואליציה מאבדת את הרוב, והכנסת מתפזרת." }
+      ],
+      "related": [ { "id": "netanyahu", "label": "קודמו" }, { "id": "lapid", "label": "שותפו לרוטציה ויורשו" } ]
+    },
+    {
+      "id": "lapid",
+      "name": "יאיר לפיד",
+      "subtitle": "מהטלוויזיה אל ראשות הממשלה",
+      "order": 14,
+      "wiki": "יאיר לפיד",
+      "summary": "עיתונאי ומגיש טלוויזיה שהקים את מפלגת יש עתיד. כיהן כראש ממשלת מעבר במשך כחצי שנה, בין פיזור הכנסת לבין הקמת הממשלה שאחריה.",
+      "tags": ["יש עתיד", "ממשלת השינוי"],
+      "facts": { "term": "2022", "party": "יש עתיד", "born": 1963, "birthplace": "תל אביב" },
+      "sections": [
+        { "title": "רקע", "body": "בנו של העיתונאי והשר יוסף (טומי) לפיד. היה בעל טור, סופר ומגיש חדשות. הקים את יש עתיד ב-2012, וכיהן כשר האוצר וכשר החוץ." },
+        { "title": "כהונתו", "body": "נכנס לתפקיד ב-1 ביולי 2022 מכוח הסכם הרוטציה עם בנט. בתקופתו נחתם **הסכם הגבול הימי עם לבנון**. אחרי הבחירות בנובמבר 2022 עבר לראשות האופוזיציה." }
+      ],
+      "events": [
+        { "date": "2022-08", "title": "מבצע עלות השחר", "description": "מבצע בן שלושה ימים נגד הג'יהאד האסלאמי בעזה.", "wiki": "מבצע עלות השחר" },
+        { "date": "2022-10", "title": "הסכם הגבול הימי עם לבנון", "description": "הסדרת הגבול הימי ושדות הגז, בתיווך אמריקאי." },
+        { "date": "2022-11-01", "title": "הבחירות לכנסת ה-25", "description": "גוש נתניהו זוכה ברוב, ולפיד מסיים את כהונתו בסוף דצמבר." }
+      ],
+      "related": [ { "id": "bennett", "label": "קודמו ושותפו לרוטציה" }, { "id": "netanyahu", "label": "יורשו" } ]
+    }
+  ]
+}</script>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  mem:{},
+  get(k,d){try{const v=localStorage.getItem('lomda:'+k);if(v!=null)return JSON.parse(v);}catch{}return k in this.mem?this.mem[k]:d;},
+  set(k,v){this.mem[k]=v;try{localStorage.setItem('lomda:'+k,JSON.stringify(v));}catch{}}
+};
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const DATE_RE=/^(-?\d{1,4})(?:-(\d{2}))?(?:-(\d{2}))?$/;
+function fmtDate(d){const m=String(d).match(DATE_RE);if(!m)return String(d);const[,y,mo,da]=m;const mn=MONTHS[+mo-1];if(da&&mn)return `${+da} ב${mn} ${y}`;if(mn)return `${mn} ${y}`;return y;}
+function dateKey(d){const m=String(d??'').match(DATE_RE);return m?(+m[1])*10000+(+(m[2]||0))*100+(+(m[3]||0)):Infinity;}
+function rich(t){return String(t||'').split(/\n\s*\n/).filter(x=>x.trim()).map(p=>'<p>'+esc(p.trim()).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')+'</p>').join('');}
+function hue(s){let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))%360;return h;}
+function initials(s){return String(s).replace(/["'״׳]/g,'').split(/[\s\-־]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
+const DAY=864e5;
+
+/* ---------- state ---------- */
+let packs=store.get('packs',{}), srs=store.get('srs',{}), imgs=store.get('imgs',{}), reading=store.get('reading',[]);
+let notice='', lastApp='#/', navToken=0;
+(function installSample(){
+  if(store.get('sampleDone',false))return;
+  try{const p=JSON.parse($('#sample-pack').textContent);if(p&&p.id&&!validatePack(p).length){if(!packs[p.id]){packs[p.id]=p;store.set('packs',packs);}store.set('sampleDone',true);}}catch{}
+})();
+
+/* ---------- theme ---------- */
+function applyTheme(){const t=store.get('theme',null)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}
+applyTheme();
+function setAccent(p){const c=p&&p.accent;if(c&&CSS.supports('color',c))document.documentElement.style.setProperty('--accent',c);}
+
+/* ---------- pack model ---------- */
+function validatePack(p){
+  if(!p||typeof p!=='object'||Array.isArray(p))return ['הקובץ אינו אובייקט JSON של חבילה.'];
+  const errs=[];
+  if(typeof p.format!=='string'||!p.format.startsWith('learnpack/'))errs.push('חסר שדה "format" (הערך הצפוי: "learnpack/1").');
+  else if(p.format!=='learnpack/1')errs.push('גרסת פורמט לא נתמכת: '+p.format);
+  if(!p.id||typeof p.id!=='string')errs.push('חסר שדה "id" לחבילה.');
+  if(!p.title||typeof p.title!=='string')errs.push('חסר שדה "title" לחבילה.');
+  if(p.fields!=null&&!Array.isArray(p.fields))errs.push('השדה "fields" צריך להיות מערך.');
+  if(!Array.isArray(p.entities)||!p.entities.length)errs.push('חסר מערך "entities" עם ישות אחת לפחות.');
+  else{const seen=new Set();p.entities.forEach((e,i)=>{
+    const w='ישות מספר '+(i+1);
+    if(!e||typeof e!=='object'){errs.push(w+': אינה אובייקט.');return;}
+    if(!e.id||typeof e.id!=='string')errs.push(w+': חסר "id".');
+    else if(seen.has(e.id))errs.push(w+': ה-"id" כבר בשימוש ('+e.id+').');
+    seen.add(e.id);
+    if(!e.name||typeof e.name!=='string')errs.push(w+(e.id?' ('+e.id+')':'')+': חסר "name".');
+  });}
+  return errs;
+}
+const ents=p=>p.entities.map((e,i)=>[e,i]).sort((a,b)=>(a[0].order??1e9)-(b[0].order??1e9)||a[1]-b[1]).map(x=>x[0]);
+const fieldsOf=p=>Array.isArray(p.fields)?p.fields.filter(f=>f&&f.key):[];
+const lbl=(p,k)=>(p.entityLabel&&p.entityLabel[k])||(k==='one'?'הפריט':'פריטים');
+function fmtVal(v,f){if(v==null||v==='')return '';if(Array.isArray(v))return v.join(', ');if(f&&f.type==='date')return fmtDate(v);return String(v);}
+function factRows(p,e){
+  const facts=e.facts&&typeof e.facts==='object'?e.facts:{};const used=new Set();const rows=[];
+  fieldsOf(p).forEach(f=>{used.add(f.key);const v=fmtVal(facts[f.key],f);if(v)rows.push([f.label||f.key,v,f]);});
+  Object.keys(facts).forEach(k=>{if(!used.has(k)){const v=fmtVal(facts[k]);if(v)rows.push([k,v,null]);}});
+  return rows;
+}
+const eUrl=(p,e)=>`#/pack/${enc(p.id)}/e/${enc(e.id)}`;
+const wUrl=t=>'#/wiki/'+enc(t);
+
+/* ---------- images ---------- */
+function imgUrl(o){if(!o)return '';if(o.image&&o.image.url)return o.image.url;if(o.wiki&&imgs[o.wiki])return imgs[o.wiki];return '';}
+function pic(o,cls,anon){
+  const name=o.name||o.title||'';const u=imgUrl(o);
+  const pending=!u&&o.wiki&&imgs[o.wiki]===undefined;
+  return `<div class="pic ${cls||''}" style="--h:${hue(name)}"${pending?` data-wiki="${esc(o.wiki)}"`:''}><span class="init">${anon?'?':esc(initials(name))}</span>${u?`<img src="${esc(u)}" alt="${anon?'':esc(name)}" loading="lazy">`:''}</div>`;
+}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.pic'))t.remove();},true);
+async function wapi(params){
+  const u=new URL('https://he.wikipedia.org/w/api.php');
+  Object.entries({format:'json',formatversion:2,origin:'*',...params}).forEach(([k,v])=>u.searchParams.set(k,v));
+  const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+}
+let hydrating=false;
+async function hydrate(){
+  if(hydrating)return;
+  const titles=[...new Set($$('[data-wiki]').map(e=>e.dataset.wiki))].filter(t=>imgs[t]===undefined);
+  if(!titles.length)return;
+  hydrating=true;
+  try{
+    for(let i=0;i<titles.length;i+=40){
+      const chunk=titles.slice(i,i+40);
+      const j=await wapi({action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:960,pilicense:'any',redirects:1,titles:chunk.join('|')});
+      const q=j.query||{},fwd={},by={};
+      (q.normalized||[]).forEach(n=>fwd[n.from]=n.to);(q.redirects||[]).forEach(n=>fwd[n.from]=n.to);
+      (q.pages||[]).forEach(pg=>by[pg.title]=(pg.thumbnail&&pg.thumbnail.source)||'');
+      chunk.forEach(t=>{let x=t,n=0;while(fwd[x]&&n++<6)x=fwd[x];imgs[t]=by[x]||'';});
+    }
+    store.set('imgs',imgs);
+  }catch{/* offline: keep placeholders */}
+  hydrating=false;
+  $$('[data-wiki]').forEach(el=>{const u=imgs[el.dataset.wiki];if(u===undefined)return;el.removeAttribute('data-wiki');if(u){const im=new Image();im.alt='';im.src=u;el.append(im);}});
+}
+
+/* ---------- spaced repetition ---------- */
+const NEW_PER_DAY=10;
+function sharedTitles(p){const c={};p.entities.forEach(e=>(e.events||[]).forEach(ev=>{if(ev&&ev.title)c[ev.title]=(c[ev.title]||0)+1;}));return c;}
+function cardsOf(p){
+  const out=[],sh=sharedTitles(p);
+  ents(p).forEach(e=>{
+    const base=p.id+'|'+e.id;
+    if(factRows(p,e).length||e.summary)out.push({id:base+'|facts',t:'facts',e});
+    if(imgUrl(e))out.push({id:base+'|img',t:'img',e});
+    (e.events||[]).forEach((ev,i)=>{if(ev&&ev.title&&sh[ev.title]===1)out.push({id:base+'|ev|'+i,t:'ev',e,ev});});
+  });
+  return out;
+}
+function newLeft(p){const log=store.get('newlog',{})[p.id];const today=dayStart();return Math.max(0,NEW_PER_DAY-(log&&log.d===today?log.n:0));}
+function countNew(p){const log=store.get('newlog',{});const today=dayStart();const cur=log[p.id]&&log[p.id].d===today?log[p.id].n:0;log[p.id]={d:today,n:cur+1};store.set('newlog',log);}
+function stats(p){
+  const all=cardsOf(p),now=Date.now();let seen=0,due=0;
+  all.forEach(c=>{const s=srs[c.id];if(s){seen++;if(s.due<=now)due++;}});
+  const fresh=Math.min(newLeft(p),all.length-seen);
+  return {total:all.length,seen,due,fresh,todo:due+fresh,pct:all.length?Math.round(seen/all.length*100):0};
+}
+function buildQueue(p,extra){
+  const all=cardsOf(p),now=Date.now();
+  const due=all.filter(c=>srs[c.id]&&srs[c.id].due<=now).sort((a,b)=>srs[a.id].due-srs[b.id].due);
+  const fresh=all.filter(c=>!srs[c.id]).slice(0,extra!=null?extra:newLeft(p));
+  return [...due,...fresh];
+}
+function nextState(s,g){
+  s=s?{...s}:{ease:2.5,ivl:0,reps:0};
+  if(g===0){s.reps=0;s.ivl=0;s.ease=Math.max(1.3,s.ease-.2);}
+  else if(g===1){s.ivl=Math.max(1,Math.round(s.ivl*1.2));s.ease=Math.max(1.3,s.ease-.15);s.reps++;}
+  else if(g===2){s.ivl=s.reps===0?1:s.reps===1?Math.max(3,s.ivl+1):Math.max(s.ivl+1,Math.round(s.ivl*s.ease));s.reps++;}
+  else{s.ivl=s.reps===0?4:Math.max(s.ivl+2,Math.round(Math.max(s.ivl,1)*s.ease*1.3));s.ease+=.15;s.reps++;}
+  s.due=g===0?Date.now():dayStart()+s.ivl*DAY;
+  return s;
+}
+const ivlText=n=>n<=0?'עוד מעט':n===1?'מחר':n<30?`בעוד ${n} ימים`:n<365?`בעוד ${Math.round(n/30)} חודשים`:`בעוד ${(n/365).toFixed(1)} שנים`;
+
+/* ---------- router ---------- */
+function route(){
+  const seg=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(s=>{try{return decodeURIComponent(s);}catch{return s;}});
+  const [a,b,c,d]=seg;
+  navToken++;S=null;Q=null;
+  window.scrollTo(0,0);
+  document.documentElement.style.removeProperty('--accent');
+  const isWiki=a==='wiki'||a==='random';
+  if(!isWiki)lastApp=location.hash||'#/';
+  $$('.top a.nav').forEach(n=>n.classList.toggle('on',n.dataset.nav===(isWiki?'wiki':'lib')));
+  app.style.animation='none';void app.offsetWidth;app.style.animation='';
+  if(!a)return vLibrary();
+  if(a==='wiki')return b?vArticle(b):vWikiHome();
+  if(a==='random')return vRandom();
+  if(a==='pack'&&packs[b]){
+    const p=packs[b];setAccent(p);
+    if(!c)return vPack(p);
+    if(c==='e')return vEntity(p,d);
+    if(c==='study')return vStudy(p);
+    if(c==='quiz')return vQuiz(p);
+  }
+  vMissing();
+}
+function vMissing(){document.title='לומדה';app.innerHTML=`<section class="center"><p class="kicker">404</p><h1>העמוד לא נמצא</h1><p class="lede">ייתכן שהחבילה נמחקה או שהקישור שגוי.</p><div class="cta"><a class="btn primary" href="#/">חזרה לספרייה</a></div></section>`;}
+
+/* ---------- library ---------- */
+function coverObj(p){
+  const c=p.cover;
+  if(c&&typeof c==='object')return {name:p.title,wiki:c.wiki,image:c.url?{url:c.url}:c.image};
+  return {...ents(p)[0],name:p.title};
+}
+function vLibrary(){
+  document.title='לומדה';
+  const list=Object.values(packs);
+  const totalDue=list.reduce((n,p)=>n+stats(p).todo,0);
+  app.innerHTML=`
+  <section class="mast">
+    <p class="kicker">הספרייה שלך</p>
+    <h1>מה לומדים היום?</h1>
+    <p class="lede">${list.length?(totalDue?`${totalDue} כרטיסים ממתינים לך היום ${list.length===1?'בחבילה אחת':'ב-'+list.length+' חבילות'}.`:'אין כרטיסים שממתינים לחזרה. אפשר לעיין, לעשות חידון או לגלות ערך אקראי.'):'עדיין אין חבילות. טען קובץ חבילה כדי להתחיל.'}</p>
+  </section>
+  ${notice}
+  <section class="shelf">
+    ${list.map(p=>{const st=stats(p);const ac=p.accent&&CSS.supports('color',p.accent)?p.accent:'';return `
+    <div class="pcard">
+      <a href="#/pack/${enc(p.id)}">
+        ${pic(coverObj(p))}
+        <div class="body">
+          <h3>${esc(p.title)}</h3>
+          ${p.subtitle?`<div class="s">${esc(p.subtitle)}</div>`:''}
+          <div class="stat"><span class="ring" style="--p:${st.pct}${ac?`;--pa:${esc(ac)}`:''}"></span><span>${p.entities.length} ${esc(lbl(p,'many'))} · ${st.pct}% נלמד</span>${st.todo?`<span class="due">${st.todo} להיום</span>`:''}</div>
+        </div>
+      </a>
+      <button class="del" data-act="del" data-id="${esc(p.id)}">מחיקה</button>
+    </div>`;}).join('')}
+    <button class="addp" data-act="pick"><b>+ טעינת חבילה</b><span>בחר קובץ JSON או גרור אותו לכאן</span><small>פורמט learnpack/1</small></button>
+  </section>
+  <hr class="rule">
+  <section class="duo">
+    <button class="tile dark" data-act="random"><h3>ערך אקראי מוויקיפדיה</h3><p>משהו שלא ידעת שרצית לדעת. מקש R מכל מקום.</p></button>
+    <a class="tile" href="#/wiki"><h3>קריאה בוויקיפדיה</h3><p>חיפוש וקריאת ערכים בעברית, בלי לצאת מהאפליקציה.</p></a>
+  </section>
+  ${reading.length?`<hr class="rule"><div class="sechead"><h2>רשימת קריאה</h2><span>${reading.length} ערכים שמורים</span></div>${readingList()}`:''}`;
+  hydrate();
+}
+function readingList(){return `<ul class="rlist">${reading.map(r=>`<li><a href="${wUrl(r.t)}">${esc(r.t)}</a><span>${esc(r.d||'')}</span><button data-act="unsave" data-t="${esc(r.t)}">הסרה</button></li>`).join('')}</ul>`;}
+
+async function loadFiles(files){
+  const errs=[];let ok=0,last=null;
+  for(const f of files){
+    let p;
+    try{p=JSON.parse((await f.text()).replace(/^﻿/,''));}
+    catch(e){errs.push({name:f.name,list:['הקובץ אינו JSON תקין: '+e.message]});continue;}
+    const v=validatePack(p);
+    if(v.length){errs.push({name:f.name,list:v});continue;}
+    packs[p.id]=p;ok++;last=p;
+  }
+  if(ok){store.set('packs',packs);toast(ok===1?`החבילה "${last.title}" נטענה`:`${ok} חבילות נטענו`);}
+  notice=errs.length?`<div class="notice" role="alert"><button data-act="closenotice" aria-label="סגירה">✕</button>${errs.map(e=>`<b>לא ניתן לטעון את ${esc(e.name)}</b><ul>${e.list.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}${e.list.length>8?`<li>ועוד ${e.list.length-8} בעיות</li>`:''}</ul>`).join('')}</div>`:'';
+  if(location.hash&&location.hash!=='#/')location.hash='#/';else vLibrary();
+}
+
+/* ---------- pack ---------- */
+let PV={id:null};
+function vPack(p){
+  if(PV.id!==p.id)PV={id:p.id,view:'grid',q:'',tag:'',sort:null,dir:1};
+  document.title=p.title+' · לומדה';
+  const st=stats(p);
+  const tags=[...new Set(p.entities.flatMap(e=>Array.isArray(e.tags)?e.tags:[]))];
+  const hasEv=p.entities.some(e=>e.events&&e.events.length);
+  if(PV.view==='time'&&!hasEv)PV.view='grid';
+  app.innerHTML=`
+  <a class="crumb" href="#/">→ הספרייה</a>
+  <header class="phead">
+    <div>
+      <p class="kicker">${p.entities.length} ${esc(lbl(p,'many'))}</p>
+      <h1>${esc(p.title)}</h1>
+      ${p.subtitle?`<p class="sub">${esc(p.subtitle)}</p>`:''}
+      ${p.description?`<p class="lede">${esc(p.description)}</p>`:''}
+      <div class="cta">
+        <a class="btn primary" href="#/pack/${enc(p.id)}/study">לימוד${st.todo?` <span class="pill">${st.todo}</span>`:''}</a>
+        <a class="btn" href="#/pack/${enc(p.id)}/quiz">חידון</a>
+      </div>
+      <p class="meta">${st.total?`נלמדו ${st.seen} מתוך ${st.total} כרטיסים`:''}</p>
+    </div>
+    ${pic(coverObj(p))}
+  </header>
+  <div class="bar">
+    <div class="seg" role="tablist">
+      <button data-act="view" data-v="grid" class="${PV.view==='grid'?'on':''}">כרטיסים</button>
+      <button data-act="view" data-v="list" class="${PV.view==='list'?'on':''}">רשימה</button>
+      ${hasEv?`<button data-act="view" data-v="time" class="${PV.view==='time'?'on':''}">ציר זמן</button>`:''}
+    </div>
+    <input class="search" id="pq" type="search" placeholder="חיפוש בחבילה" value="${esc(PV.q)}" aria-label="חיפוש בחבילה">
+  </div>
+  ${tags.length?`<div class="tags">${tags.map(t=>`<button class="tag ${PV.tag===t?'on':''}" data-act="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+  <div id="pbody"></div>`;
+  renderPackBody(p);
+}
+function filtered(p){
+  const q=PV.q.trim().toLowerCase();
+  return ents(p).filter(e=>{
+    if(PV.tag&&!(Array.isArray(e.tags)&&e.tags.includes(PV.tag)))return false;
+    if(!q)return true;
+    const hay=[e.name,e.subtitle,e.summary,...(e.tags||[]),...Object.values(e.facts||{}).map(v=>fmtVal(v)),...(e.events||[]).map(v=>v&&v.title)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+function renderPackBody(p){
+  const body=$('#pbody');if(!body)return;
+  const list=filtered(p),F=fieldsOf(p),all=ents(p);
+  if(!list.length){body.innerHTML='<p class="empty">לא נמצאו תוצאות.</p>';return;}
+  if(PV.view==='grid'){
+    const on=F.filter(f=>f.onCard);
+    body.innerHTML=`<div class="grid">${list.map(e=>`
+      <a class="ecard" href="${eUrl(p,e)}">
+        ${pic(e)}
+        <div class="n">${String(all.indexOf(e)+1).padStart(2,'0')}</div>
+        <h3>${esc(e.name)}</h3>
+        <p>${on.map(f=>fmtVal(e.facts&&e.facts[f.key],f)).filter(Boolean).map(esc).join(' · ')||esc(e.subtitle||'')}</p>
+      </a>`).join('')}</div>`;
+  }else if(PV.view==='list'){
+    let rows=[...list];
+    if(PV.sort){const f=F.find(x=>x.key===PV.sort);const num=f&&(f.type==='number'||f.type==='year');const key=e=>PV.sort==='__name'?e.name:(e.facts&&e.facts[PV.sort]);
+      rows.sort((a,b)=>{let x=key(a),y=key(b);if(x==null||x==='')return 1;if(y==null||y==='')return -1;
+        if(f&&f.type==='date'){x=dateKey(x);y=dateKey(y);}
+        const r=(num||(f&&f.type==='date'))?(+x)-(+y):fmtVal(x).localeCompare(fmtVal(y),'he',{numeric:true});return r*PV.dir;});}
+    const th=(k,l)=>`<th><button data-act="sort" data-k="${esc(k)}">${esc(l)}${PV.sort===k?(PV.dir>0?' ↑':' ↓'):''}</button></th>`;
+    body.innerHTML=`<div class="scroll"><table class="tbl"><thead><tr>${th('__name','שם')}${F.map(f=>th(f.key,f.label||f.key)).join('')}</tr></thead><tbody>${rows.map(e=>`<tr><td><a href="${eUrl(p,e)}">${esc(e.name)}</a></td>${F.map(f=>`<td>${esc(fmtVal(e.facts&&e.facts[f.key],f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }else{
+    const evs=list.flatMap(e=>(e.events||[]).filter(v=>v&&v.title).map(ev=>({ev,e}))).sort((a,b)=>dateKey(a.ev.date)-dateKey(b.ev.date));
+    body.innerHTML=evs.length?`<ol class="tl">${evs.map(({ev,e})=>eventLi(ev,`<a class="who" href="${eUrl(p,e)}">${esc(e.name)}</a>`)).join('')}</ol>`:'<p class="empty">אין אירועים להצגה.</p>';
+  }
+  hydrate();
+}
+function eventLi(ev,who){
+  return `<li>${ev.date!=null&&ev.date!==''?`<time>${esc(fmtDate(ev.date))}</time>`:''}<h4>${esc(ev.title)}</h4>${ev.description?`<p>${esc(ev.description)}</p>`:''}<p>${who||''}${ev.wiki?`<a class="more" href="${wUrl(ev.wiki)}">לקריאה בוויקיפדיה</a>`:''}</p></li>`;
+}
+
+/* ---------- entity ---------- */
+function vEntity(p,eid){
+  const E=ents(p),i=E.findIndex(e=>e.id===eid);
+  if(i<0)return vMissing();
+  const e=E[i],prev=E[i-1],next=E[i+1];
+  document.title=e.name+' · לומדה';
+  const rows=factRows(p,e);
+  const evs=[...(e.events||[])].filter(v=>v&&v.title).sort((a,b)=>dateKey(a.date)-dateKey(b.date));
+  const rel=(e.related||[]).map(r=>({r,t:r&&p.entities.find(x=>x.id===r.id)})).filter(x=>x.t);
+  const links=(e.links||[]).filter(l=>l&&/^https?:\/\//.test(l.url||''));
+  const cap=e.image&&(e.image.caption||e.image.credit)?`<figcaption>${esc([e.image.caption,e.image.credit].filter(Boolean).join(' · '))}</figcaption>`:'';
+  app.innerHTML=`
+  <a class="crumb" href="#/pack/${enc(p.id)}">→ ${esc(p.title)}</a>
+  <article>
+    <header class="ehead">
+      <figure>${pic(e)}${cap}</figure>
+      <div>
+        <p class="kicker">${i+1} מתוך ${E.length}</p>
+        <h1>${esc(e.name)}</h1>
+        ${e.subtitle?`<p class="sub">${esc(e.subtitle)}</p>`:''}
+        ${e.summary?`<p class="lede">${esc(e.summary)}</p>`:''}
+        ${Array.isArray(e.tags)&&e.tags.length?`<div class="tags" style="margin:18px 0 0">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+        ${e.wiki?`<div class="cta"><a class="btn" href="${wUrl(e.wiki)}">קריאת הערך המלא בוויקיפדיה</a></div>`:''}
+      </div>
+    </header>
+    <div class="ebody">
+      <div class="prose">
+        ${(e.sections||[]).filter(s=>s&&(s.title||s.body)).map(s=>`${s.title?`<h2>${esc(s.title)}</h2>`:''}${rich(s.body)}`).join('')}
+        ${evs.length?`<h2>אירועים מרכזיים</h2><ol class="tl">${evs.map(ev=>eventLi(ev)).join('')}</ol>`:''}
+        ${(e.quotes||[]).filter(q=>q&&q.text).map(q=>`<blockquote>${esc(q.text)}${q.source?`<footer>${esc(q.source)}</footer>`:''}</blockquote>`).join('')}
+        ${rel.length?`<h2>קשורים</h2><div class="rel">${rel.map(({r,t})=>`<a href="${eUrl(p,t)}">${pic(t)}<span>${esc(t.name)}${r.label?`<small>${esc(r.label)}</small>`:''}</span></a>`).join('')}</div>`:''}
+        ${links.length?`<h2>קישורים</h2><ul>${links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label||l.url)}</a></li>`).join('')}</ul>`:''}
+      </div>
+      ${rows.length?`<aside class="facts"><h2>עובדות</h2><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></aside>`:''}
+    </div>
+    <nav class="pn">
+      ${prev?`<a href="${eUrl(p,prev)}" data-key="prev"><small>→ הקודם</small><b>${esc(prev.name)}</b></a>`:''}
+      ${next?`<a class="nx" href="${eUrl(p,next)}" data-key="next"><small>הבא ←</small><b>${esc(next.name)}</b></a>`:''}
+    </nav>
+  </article>`;
+  hydrate();
+}
+
+/* ---------- study ---------- */
+let S=null;
+function vStudy(p,extra){
+  document.title='לימוד · '+p.title;
+  const q=buildQueue(p,extra);
+  S={p,queue:q,done:0,flipped:false};
+  renderStudy();
+}
+function renderStudy(){
+  const p=S.p,back=`#/pack/${enc(p.id)}`;
+  const head=`<a class="crumb" href="${back}">→ ${esc(p.title)}</a>`;
+  if(!S.queue.length){
+    const all=cardsOf(p),fresh=all.filter(c=>!srs[c.id]).length;
+    const nexts=all.map(c=>srs[c.id]&&srs[c.id].due).filter(Boolean);
+    const nd=nexts.length?Math.max(0,Math.ceil((Math.min(...nexts)-dayStart())/DAY)):null;
+    app.innerHTML=head+`<section class="center"><p class="kicker">לימוד</p>
+      <h1>${S.done?'סיימת להיום':'אין כרטיסים שממתינים'}</h1>
+      <p class="lede">${S.done?`עברת על ${S.done} כרטיסים. `:''}${nd!=null?`החזרה הבאה ${nd<=0?'זמינה כבר עכשיו':ivlText(nd)}.`:''}${!all.length?'בחבילה הזו אין עדיין תוכן שאפשר לבנות ממנו כרטיסים.':''}</p>
+      <div class="cta">${fresh?`<button class="btn primary" data-act="more">עוד ${Math.min(NEW_PER_DAY,fresh)} כרטיסים חדשים</button>`:''}<a class="btn" href="${back}/quiz">חידון</a><a class="btn" href="${back}">חזרה לחבילה</a></div></section>`;
+    return;
+  }
+  const c=S.queue[0],e=c.e,one=lbl(p,'one'),total=S.done+S.queue.length;
+  let front,backHtml;
+  if(c.t==='img'){
+    front=`<p class="kicker">זהה את ${esc(one)}</p>${pic(e,'',true)}`;
+    backHtml=`<h2>${esc(e.name)}</h2>${e.subtitle?`<p class="sub">${esc(e.subtitle)}</p>`:''}`;
+  }else if(c.t==='ev'){
+    front=`<p class="kicker">זהה את ${esc(one)} לפי האירוע</p><div class="q">${esc(c.ev.title)}</div>${c.ev.date!=null?`<p class="meta">${esc(fmtDate(c.ev.date))}</p>`:''}`;
+    backHtml=`<h2>${esc(e.name)}</h2>${c.ev.description?`<p class="sm" style="text-align:center">${esc(c.ev.description)}</p>`:''}`;
+  }else{
+    const F=fieldsOf(p),rows=factRows(p,e).filter(r=>!F.some(f=>f.onCard)||(r[2]&&(r[2].onCard||r[2].quiz)));
+    front=`<p class="kicker">מה אתה זוכר על</p><h2>${esc(e.name)}</h2>`;
+    backHtml=`${e.subtitle?`<p class="sub">${esc(e.subtitle)}</p>`:''}${rows.length?`<dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}${e.summary?`<p class="sm">${esc(e.summary)}</p>`:''}`;
+  }
+  const cur=srs[c.id];
+  app.innerHTML=head+`<div class="stage">
+    <div class="prog"><span>${S.done+1} / ${total}</span><div class="track"><i style="width:${S.done/total*100}%"></i></div><span>${cur?'חזרה':'חדש'}</span></div>
+    <div class="fc">${front}${S.flipped?`<div class="back">${backHtml}<p style="text-align:center;margin:14px 0 0"><a href="${eUrl(p,e)}" class="btn small">לעמוד המלא</a></p></div>`:''}</div>
+    ${S.flipped?`<div class="rate">${[['שוב',0],['קשה',1],['טוב',2],['קל',3]].map(([t,g])=>`<button class="r${g}" data-act="rate" data-g="${g}"><b>${t}</b><small>${ivlText(nextState(cur,g).ivl)}</small></button>`).join('')}</div><p class="hint">מקשים 1 עד 4</p>`
+      :`<button class="btn primary wide" data-act="flip">הצגת התשובה</button><p class="hint">מקש רווח</p>`}
+  </div>`;
+  hydrate();
+}
+function rate(g){
+  if(!S||!S.flipped||!S.queue.length)return;
+  const c=S.queue.shift();
+  if(!srs[c.id])countNew(S.p);
+  srs[c.id]=nextState(srs[c.id],g);store.set('srs',srs);
+  if(g===0)S.queue.splice(Math.min(3,S.queue.length),0,c);else S.done++;
+  S.flipped=false;renderStudy();
+}
+
+/* ---------- quiz ---------- */
+let Q=null;
+function makeQuiz(p,n){
+  const E=ents(p),one=lbl(p,'one'),names=E.map(e=>e.name),pool=[];
+  const pick=(arr,k)=>shuffle(arr).slice(0,k);
+  fieldsOf(p).filter(f=>f.quiz).forEach(f=>{
+    const vals=E.map(e=>fmtVal(e.facts&&e.facts[f.key],f)),count={};
+    vals.forEach(v=>{if(v)count[v]=(count[v]||0)+1;});
+    const distinct=Object.keys(count);
+    E.forEach((e,i)=>{const v=vals[i];if(!v)return;
+      if(distinct.length>=3)pool.push({kind:'f:'+f.key,e,prompt:f.label||f.key,q:e.name,a:v,opts:shuffle([v,...pick(distinct.filter(x=>x!==v),3)])});
+      if(count[v]===1&&E.length>=3)pool.push({kind:'r:'+f.key,e,prompt:'זהה את '+one,q:(f.label||f.key)+': '+v,a:e.name,opts:shuffle([e.name,...pick(names.filter(x=>x!==e.name),3)])});
+    });
+  });
+  E.forEach(e=>{
+    const u=imgUrl(e);
+    if(u&&E.length>=3)pool.push({kind:'img',e,prompt:'זהה את '+one,img:e,a:e.name,opts:shuffle([e.name,...pick(names.filter(x=>x!==e.name),3)])});
+    (e.events||[]).forEach(ev=>{if(!ev||!ev.title)return;
+      const others=E.filter(x=>x!==e&&!(x.events||[]).some(y=>y&&y.title===ev.title)).map(x=>x.name);
+      if(others.length>=2)pool.push({kind:'ev',e,prompt:'זהה את '+one+' לפי האירוע',q:ev.title+(ev.date!=null?` (${fmtDate(ev.date)})`:''),a:e.name,opts:shuffle([e.name,...pick(others,3)])});
+    });
+    (e.quiz||[]).forEach(m=>{if(m&&m.q&&m.a!=null&&Array.isArray(m.options)){const a=String(m.a);pool.push({kind:'manual',e,prompt:e.name,q:String(m.q),a,opts:shuffle([a,...m.options.map(String).filter(o=>o!==a)])});}});
+  });
+  const out=[],perE={},perK={},rest=[];
+  shuffle(pool).forEach(x=>{
+    if(out.length<n&&(perE[x.e.id]||0)<2&&(perK[x.kind]||0)<Math.ceil(n/3)){out.push(x);perE[x.e.id]=(perE[x.e.id]||0)+1;perK[x.kind]=(perK[x.kind]||0)+1;}else rest.push(x);
+  });
+  while(out.length<n&&rest.length)out.push(rest.shift());
+  return shuffle(out);
+}
+function vQuiz(p){
+  document.title='חידון · '+p.title;
+  Q={p,qs:makeQuiz(p,10),i:0,picked:null,right:0,miss:[]};
+  if(Q.qs.length<3&&$$('[data-wiki]').length===0){/* small packs still get what exists */}
+  renderQuiz();
+}
+function renderQuiz(){
+  const p=Q.p,back=`#/pack/${enc(p.id)}`,head=`<a class="crumb" href="${back}">→ ${esc(p.title)}</a>`;
+  if(!Q.qs.length){app.innerHTML=head+`<section class="center"><p class="kicker">חידון</p><h1>אין מספיק חומר לחידון</h1><p class="lede">כדי ליצור שאלות נדרשות לפחות שלוש ישויות עם שדות שסומנו לחידון, תמונות או אירועים.</p><div class="cta"><a class="btn" href="${back}">חזרה לחבילה</a></div></section>`;return;}
+  if(Q.i>=Q.qs.length){
+    const n=Q.qs.length;
+    app.innerHTML=head+`<section class="center"><p class="kicker">תוצאה</p><div class="score">${Q.right}/${n}</div>
+      <p class="lede">${Q.right===n?'מושלם, בלי אף טעות.':Q.right>=n*.7?'יפה מאוד. נשארו כמה נקודות לחזק.':'יש על מה לחזור. הכרטיסים של הטעויות יופיעו ראשונים בלימוד.'}</p>
+      <div class="cta"><button class="btn primary" data-act="requiz">חידון נוסף</button><a class="btn" href="${back}/study">לימוד</a><a class="btn" href="${back}">חזרה לחבילה</a></div>
+      ${Q.miss.length?`<div class="miss"><h2>כדאי לחזור על</h2><ul>${Q.miss.map(m=>`<li>${esc(m.prompt)}${m.q&&m.q!==m.e.name?': '+esc(m.q):''} ← <strong>${esc(m.a)}</strong> · <a href="${eUrl(p,m.e)}">${esc(m.e.name)}</a></li>`).join('')}</ul></div>`:''}
+    </section>`;
+    return;
+  }
+  const x=Q.qs[Q.i],done=Q.picked!=null;
+  app.innerHTML=head+`<div class="stage">
+    <div class="prog"><span>שאלה ${Q.i+1} / ${Q.qs.length}</span><div class="track"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><span>${Q.right} נכונות</span></div>
+    <div class="fc" style="min-height:0"><p class="kicker">${esc(x.prompt)}</p>${x.img?pic(x.img,'',true):''}${x.q?`<div class="q">${esc(x.q)}</div>`:''}</div>
+    <div class="opts">${x.opts.map((o,k)=>`<button class="opt ${done?(o===x.a?'ok':o===Q.picked?'no':''):''}" data-act="answer" data-k="${k}" ${done?'disabled':''}><kbd>${k+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
+    ${done?`<button class="btn primary wide" data-act="nextq">${Q.i+1<Q.qs.length?'לשאלה הבאה':'לתוצאה'}</button><p class="hint"><a href="${eUrl(p,x.e)}">לעמוד של ${esc(x.e.name)}</a> · מקש Enter</p>`:`<p class="hint">מקשים 1 עד ${x.opts.length}</p>`}
+  </div>`;
+}
+function answer(k){
+  if(!Q||Q.picked!=null||Q.i>=Q.qs.length)return;
+  const x=Q.qs[Q.i];if(k<0||k>=x.opts.length)return;
+  Q.picked=x.opts[k];
+  if(Q.picked===x.a)Q.right++;
+  else{Q.miss.push(x);const id=Q.p.id+'|'+x.e.id+'|facts';if(srs[id]){srs[id].due=Date.now();store.set('srs',srs);}}
+  renderQuiz();
+}
+
+/* ---------- wikipedia ---------- */
+const NS=/^(קובץ|תמונה|מיוחד|קטגוריה|עזרה|ויקיפדיה|תבנית|שיחה|משתמש|משתמשת|פורטל|מדיה|יחידה|טיוטה|File|Image|Special|Category|Help|Wikipedia|Template|Talk|User|Portal|Media|Module|Draft|שיחת [^:]+)\s*:/i;
+function searchBox(big){return `<div class="sbox"><input type="search" id="wq" placeholder="חיפוש בוויקיפדיה העברית" autocomplete="off" aria-label="חיפוש בוויקיפדיה"${big?' autofocus':''}><div class="sug" id="sug"></div></div>`;}
+function wbar(){
+  return `<div class="wbar">
+    <button class="btn small" data-act="hback" title="אחורה">→</button>
+    <button class="btn small" data-act="hfwd" title="קדימה">←</button>
+    ${searchBox()}
+    <button class="btn small" data-act="random">ערך אקראי</button>
+    <a class="btn small" href="${esc(lastApp)}">סגירה ✕</a>
+  </div>`;
+}
+function vWikiHome(){
+  document.title='ויקיפדיה · לומדה';
+  app.innerHTML=`<section class="whero">
+    <p class="kicker">ויקיפדיה העברית</p>
+    <h1>מה תרצה לקרוא?</h1>
+    ${searchBox(true)}
+    <div class="cta"><button class="btn primary" data-act="random">ערך אקראי</button><a class="btn" href="${esc(lastApp)}">חזרה</a></div>
+    ${reading.length?`<hr class="rule"><div class="sechead"><h2>רשימת קריאה</h2></div>${readingList()}`:''}
+  </section>`;
+}
+function wikiError(e,title){
+  const missing=e&&e.message==='missingtitle';
+  return `<section class="center"><p class="kicker">ויקיפדיה</p><h1>${missing?'הערך לא נמצא':'לא הצלחתי לטעון'}</h1>
+    <p class="lede">${missing?`אין בוויקיפדיה העברית ערך בשם "${esc(title)}".`:'נראה שאין חיבור לרשת, או שוויקיפדיה לא זמינה כרגע.'}</p>
+    <div class="cta">${missing?'':`<button class="btn primary" data-act="retry">ניסיון נוסף</button>`}<a class="btn" href="#/wiki">חיפוש</a><a class="btn" href="${esc(lastApp)}">חזרה</a></div></section>`;
+}
+function cleanArticle(html){
+  const doc=new DOMParser().parseFromString(html,'text/html'),root=doc.body;
+  root.querySelectorAll('script,style,link,meta,base,iframe,object,embed,form,input,button,select,textarea,noscript,video,audio,.mw-editsection,.navbox,.noprint,.mw-empty-elt,.ambox,.metadata,.sistersitebox,.mw-authority-control,.mw-cite-backlink').forEach(n=>n.remove());
+  root.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(a=>{const n=a.name.toLowerCase();if(n.startsWith('on')||n==='style'||n==='bgcolor'||n==='srcdoc'||n==='background')el.removeAttribute(a.name);});});
+  root.querySelectorAll('img').forEach(im=>{
+    ['src','srcset'].forEach(k=>{const v=im.getAttribute(k);if(v)im.setAttribute(k,v.replace(/(^|,\s*)\/\//g,'$1https://'));});
+    if(!/^https:\/\//.test(im.getAttribute('src')||'')){im.remove();return;}
+    im.setAttribute('loading','lazy');
+  });
+  root.querySelectorAll('a').forEach(a=>{
+    const h=a.getAttribute('href')||'';
+    const unwrap=()=>a.replaceWith(...a.childNodes);
+    if(a.querySelector('img'))return unwrap();
+    if(h.startsWith('#')){let id=h.slice(1);try{id=decodeURIComponent(id);}catch{}a.removeAttribute('href');a.setAttribute('data-anchor',id);a.setAttribute('role','link');a.setAttribute('tabindex','0');return;}
+    const m=h.match(/^\/wiki\/([^#?]+)/);
+    if(m){let t=m[1];try{t=decodeURIComponent(t);}catch{}t=t.replace(/_/g,' ');
+      if(NS.test(t)){a.setAttribute('href','https://he.wikipedia.org'+h);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');}
+      else{a.setAttribute('href',wUrl(t));a.removeAttribute('target');}
+      a.removeAttribute('title');return;}
+    if(/^https?:\/\//i.test(h)||h.startsWith('//')){a.setAttribute('href',h.startsWith('//')?'https:'+h:h);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');return;}
+    unwrap();
+  });
+  root.querySelectorAll('table').forEach(tb=>{if(tb.parentElement.closest('table')||/infobox/i.test(tb.className))return;const w=doc.createElement('div');w.className='tw';tb.replaceWith(w);w.append(tb);});
+  return root.innerHTML;
+}
+const plain=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'';
+let retryFn=null;
+async function vArticle(title){
+  const my=navToken;retryFn=()=>vArticle(title);
+  document.title=title+' · ויקיפדיה';
+  app.innerHTML=wbar()+`<p class="loading">טוען את "${esc(title)}"</p>`;
+  let j;
+  try{
+    j=await wapi({action:'parse',page:title,prop:'text|displaytitle|sections',redirects:1,disableeditsection:1,disabletoc:1});
+    if(j.error)throw new Error(j.error.code==='missingtitle'?'missingtitle':j.error.code||'error');
+  }catch(e){if(my===navToken)app.innerHTML=wbar()+wikiError(e,title);return;}
+  if(my!==navToken)return;
+  const real=j.parse.title||title,name=plain(j.parse.displaytitle)||real;
+  const secs=(j.parse.sections||[]).filter(s=>+s.toclevel===1&&s.anchor);
+  const saved=reading.some(r=>r.t===real);
+  document.title=name+' · ויקיפדיה';
+  app.innerHTML=wbar()+`<article class="article">
+    <p class="kicker">ויקיפדיה</p>
+    <h1>${esc(name)}</h1>
+    <p class="src"><a href="https://he.wikipedia.org/wiki/${enc(real.replace(/ /g,'_'))}" target="_blank" rel="noopener noreferrer">פתיחה באתר ויקיפדיה</a> · התוכן ברישיון CC BY-SA</p>
+    <div class="cta" style="margin:0 0 24px"><button class="btn small" data-act="save" data-t="${esc(real)}">${saved?'נשמר ✓ (הסרה)':'שמירה לרשימת הקריאה'}</button></div>
+    ${secs.length>2?`<details class="toc"><summary>תוכן עניינים</summary><ol>${secs.map(s=>`<li><button data-anchor="${esc(s.anchor)}">${esc(plain(s.line))}</button></li>`).join('')}</ol></details>`:''}
+    <div class="wtext" id="wtext"></div>
+  </article>`;
+  $('#wtext').innerHTML=cleanArticle(j.parse.text||'');
+}
+async function vRandom(){
+  const my=navToken;retryFn=vRandom;
+  document.title='ערך אקראי · לומדה';
+  app.innerHTML=wbar()+`<p class="loading">מגריל ערך</p>`;
+  let pg;
+  try{
+    const j=await wapi({action:'query',generator:'random',grnnamespace:0,grnlimit:1,prop:'extracts|pageimages|description',exintro:1,explaintext:1,exchars:700,piprop:'thumbnail',pithumbsize:960,pilicense:'any'});
+    pg=j.query&&j.query.pages&&j.query.pages[0];if(!pg)throw new Error('empty');
+  }catch(e){if(my===navToken)app.innerHTML=wbar()+wikiError(e,'');return;}
+  if(my!==navToken)return;
+  const saved=reading.some(r=>r.t===pg.title);
+  app.innerHTML=wbar()+`<div class="rcard">
+    ${pic({name:pg.title,image:pg.thumbnail?{url:pg.thumbnail.source}:null})}
+    <div class="body">
+      <p class="kicker">ערך אקראי</p>
+      <h1>${esc(pg.title)}</h1>
+      ${pg.description?`<p class="sub">${esc(pg.description)}</p>`:''}
+      <p class="ext">${esc(pg.extract||'אין תקציר לערך הזה.')}</p>
+      <div class="cta">
+        <a class="btn primary" href="${wUrl(pg.title)}">קריאת הערך המלא</a>
+        <button class="btn" data-act="random">עוד אחד</button>
+        <button class="btn" data-act="save" data-t="${esc(pg.title)}" data-d="${esc(pg.description||'')}">${saved?'נשמר ✓ (הסרה)':'שמירה'}</button>
+      </div>
+      <p class="hint" style="text-align:start">מקש R להגרלה נוספת</p>
+    </div>
+  </div>`;
+}
+function goRandom(){if(location.hash==='#/random'){navToken++;vRandom();}else location.hash='#/random';}
+function toggleSave(t,d){
+  const i=reading.findIndex(r=>r.t===t);
+  if(i>=0){reading.splice(i,1);toast('הוסר מרשימת הקריאה');}else{reading.unshift({t,d:d||''});toast('נשמר לרשימת הקריאה');}
+  store.set('reading',reading);
+}
+function scrollToAnchor(id){
+  const el=document.getElementById(id)||$(`[name="${CSS.escape(id)}"]`);
+  if(!el)return;
+  el.scrollIntoView({block:'center'});
+  const t=el.closest('li,h2,h3,p')||el;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');
+}
+let sugT,sugSeq=0;
+async function suggest(v){
+  const box=$('#sug');if(!box)return;
+  if(!v.trim()){box.classList.remove('show');box.innerHTML='';return;}
+  const my=++sugSeq;
+  try{
+    const j=await wapi({action:'opensearch',search:v,limit:8,namespace:0});
+    if(my!==sugSeq)return;
+    const list=(j&&j[1])||[];
+    box.innerHTML=list.map(t=>`<a href="${wUrl(t)}">${esc(t)}</a>`).join('');
+    box.classList.toggle('show',list.length>0);
+  }catch{box.classList.remove('show');}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const an=ev.target.closest('[data-anchor]');
+  if(an){ev.preventDefault();scrollToAnchor(an.dataset.anchor);return;}
+  if(!ev.target.closest('.sbox')){const s=$('#sug');if(s)s.classList.remove('show');}
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act;
+  if(act==='theme'){const cur=document.documentElement.dataset.theme;store.set('theme',cur==='dark'?'light':'dark');applyTheme();}
+  else if(act==='random')goRandom();
+  else if(act==='pick')$('#file').click();
+  else if(act==='closenotice'){notice='';el.closest('.notice').remove();}
+  else if(act==='del'){
+    if(!el.classList.contains('armed')){el.classList.add('armed');el.textContent='למחוק? לחיצה נוספת';setTimeout(()=>{if(el.isConnected){el.classList.remove('armed');el.textContent='מחיקה';}},3500);return;}
+    const id=el.dataset.id,name=packs[id]&&packs[id].title;
+    delete packs[id];store.set('packs',packs);
+    Object.keys(srs).forEach(k=>{if(k.startsWith(id+'|'))delete srs[k];});store.set('srs',srs);
+    toast(`החבילה "${name}" נמחקה`);vLibrary();
+  }
+  else if(act==='unsave'){toggleSave(el.dataset.t);route();}
+  else if(act==='save'){toggleSave(el.dataset.t,el.dataset.d);el.textContent=reading.some(r=>r.t===el.dataset.t)?'נשמר ✓ (הסרה)':'שמירה לרשימת הקריאה';}
+  else if(act==='view'){PV.view=el.dataset.v;vPack(packs[PV.id]);}
+  else if(act==='tag'){PV.tag=PV.tag===el.dataset.tag?'':el.dataset.tag;vPack(packs[PV.id]);}
+  else if(act==='sort'){const k=el.dataset.k;if(PV.sort===k)PV.dir=-PV.dir;else{PV.sort=k;PV.dir=1;}renderPackBody(packs[PV.id]);}
+  else if(act==='flip'){if(S){S.flipped=true;renderStudy();}}
+  else if(act==='rate')rate(+el.dataset.g);
+  else if(act==='more'){if(S)vStudy(S.p,NEW_PER_DAY);}
+  else if(act==='answer')answer(+el.dataset.k);
+  else if(act==='nextq'){if(Q){Q.i++;Q.picked=null;renderQuiz();}}
+  else if(act==='requiz'){if(Q)vQuiz(Q.p);}
+  else if(act==='hback')history.back();
+  else if(act==='hfwd')history.forward();
+  else if(act==='retry'){if(retryFn)retryFn();}
+});
+document.addEventListener('input',ev=>{
+  if(ev.target.id==='pq'){PV.q=ev.target.value;renderPackBody(packs[PV.id]);}
+  else if(ev.target.id==='wq'){clearTimeout(sugT);const v=ev.target.value;sugT=setTimeout(()=>suggest(v),180);}
+});
+document.addEventListener('keydown',ev=>{
+  const t=ev.target,typing=t.matches&&t.matches('input,textarea,select,[contenteditable]');
+  if(t.id==='wq'){
+    const box=$('#sug'),items=box?$$('a',box):[];let i=items.findIndex(a=>a.classList.contains('hl'));
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){if(!items.length)return;ev.preventDefault();if(i>=0)items[i].classList.remove('hl');i=(i+(ev.key==='ArrowDown'?1:-1)+items.length)%items.length;items[i].classList.add('hl');}
+    else if(ev.key==='Enter'){ev.preventDefault();const v=t.value.trim();if(i>=0)location.hash=items[i].getAttribute('href');else if(v)location.hash=wUrl(v);}
+    else if(ev.key==='Escape'&&box)box.classList.remove('show');
+    return;
+  }
+  if(typing||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  if(ev.key==='Enter'&&t.dataset&&t.dataset.anchor){scrollToAnchor(t.dataset.anchor);return;}
+  if(S&&S.queue.length){
+    if((ev.key===' '||ev.key==='Enter')&&!S.flipped&&!t.closest('a,button')){ev.preventDefault();S.flipped=true;renderStudy();return;}
+    if(ev.key===' '&&!S.flipped){ev.preventDefault();S.flipped=true;renderStudy();return;}
+    if(S.flipped&&/^[1-4]$/.test(ev.key)){rate(+ev.key-1);return;}
+  }
+  if(Q&&Q.i<Q.qs.length){
+    if(Q.picked==null&&/^[1-9]$/.test(ev.key)){answer(+ev.key-1);return;}
+    if(Q.picked!=null&&ev.key==='Enter'&&!t.closest('a')){ev.preventDefault();Q.i++;Q.picked=null;renderQuiz();return;}
+  }
+  if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){const a=$(`.pn [data-key="${ev.key==='ArrowLeft'?'next':'prev'}"]`);if(a)location.hash=a.getAttribute('href');return;}
+  if(ev.key==='Escape'&&/^#\/(wiki|random)/.test(location.hash)){location.hash=lastApp;return;}
+  if((ev.key==='r'||ev.key==='R'||ev.key==='ר')&&!S&&!Q)goRandom();
+});
+$('#file').addEventListener('change',ev=>{const f=[...ev.target.files];ev.target.value='';if(f.length)loadFiles(f);});
+let dragN=0;const hasFiles=ev=>ev.dataTransfer&&[...ev.dataTransfer.types].includes('Files');
+addEventListener('dragenter',ev=>{if(!hasFiles(ev))return;ev.preventDefault();dragN++;$('#drop').classList.add('show');});
+addEventListener('dragover',ev=>{if(hasFiles(ev))ev.preventDefault();});
+addEventListener('dragleave',ev=>{if(!hasFiles(ev))return;dragN=Math.max(0,dragN-1);if(!dragN)$('#drop').classList.remove('show');});
+addEventListener('drop',ev=>{if(!hasFiles(ev))return;ev.preventDefault();dragN=0;$('#drop').classList.remove('show');loadFiles([...ev.dataTransfer.files]);});
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

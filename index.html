@@ -1289,6 +1289,31 @@ addEventListener('dragleave',ev=>{if(!hasFiles(ev))return;dragN=Math.max(0,dragN
 addEventListener('drop',ev=>{if(!hasFiles(ev))return;ev.preventDefault();dragN=0;$('#drop').classList.remove('show');loadFiles([...ev.dataTransfer.files]);});
 addEventListener('hashchange',route);
 route();
+
+/* ---------- packs published next to the app (packs/index.json) ----------
+   Each file is installed once per version: a pack the user deleted is not
+   brought back until its file changes. Does nothing when opened from disk. */
+(async function syncSitePacks(){
+  if(!/^https?:$/.test(location.protocol))return;
+  try{
+    const list=await (await fetch('packs/index.json',{cache:'no-cache'})).json();
+    if(!Array.isArray(list))return;
+    const synced=store.get('synced',{}),added=[];
+    await Promise.all(list.map(async name=>{
+      try{
+        const txt=await (await fetch('packs/'+encodeURIComponent(name),{cache:'no-cache'})).text();
+        let h=0;for(let i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))|0;
+        const p=JSON.parse(txt);
+        if(!p||!p.id||validatePack(p).length||synced[p.id]===h)return;
+        packs[p.id]=p;synced[p.id]=h;added.push(p.id);
+      }catch{}
+    }));
+    if(!added.length)return;
+    store.set('packs',packs);store.set('synced',synced);
+    const seg=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+    if(!seg.length||(seg[0]==='pack'&&added.includes(decodeURIComponent(seg[1]||''))&&!S&&!Q))route();
+  }catch{}
+})();
 </script>
 </body>
 </html>
